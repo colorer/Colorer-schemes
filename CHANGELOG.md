@@ -12,6 +12,7 @@
 ### Changed
 
 ### Fixed
+- [markdown] emphasis, strong text, links and code opened in a table cell no longer color the following rows
 - [hrd] returned hrd `Black from Alex Yaroslavsky`
 
 ## [1.3.0] - 2026-09-05
