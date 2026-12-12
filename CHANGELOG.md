@@ -8,6 +8,7 @@
 - [far2lusermenu] far2l `user_menu.ini` (`CommandN` as far2lmenu)
 - [hrd] popular RGB editor palettes: Monokai, Solarized Dark/Light, Dracula, One Dark/Light, Nord, Gruvbox Dark/Light, GitHub Dark/Light, Tokyo Night, VS Code Dark+, Catppuccin Mocha/Latte, Night Owl, Palenight, Ayu Dark/Mirage/Light, Tomorrow Night
 - [hrd] RGB and console Dos Navigator (gray editor, cyan selection)
+- [markdown] regions for color styles: heading levels (Head1Text..Head6Text, Head1Mark..Head6Mark), StrongMark/EmMark, TaskOpen/TaskDone, TableHead/TablePipe/TableRule; children of the regions used before, so existing styles look the same
 
 ### Changed
 
