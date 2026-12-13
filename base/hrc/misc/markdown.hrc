@@ -353,6 +353,61 @@ Contributors:
   <inherit scheme="Template"/>
 </scheme>
 
+<!--
+  GFM table rows: a span opened in a cell ends at the next cell | or at the
+  end of the row, so a stray * or _ cannot color the following rows.
+  An escaped \| is taken by Escape and does not end a span.
+-->
+<entity name="CellEnd" value="\|?=|$"/>
+
+<scheme name="CellCodeSpan">
+  <block scheme="Template" region="Code"
+  start="/(?{start}`+)/" end="/(?{end}\y{start})|$/"/>
+</scheme>
+
+<scheme name="CellLinkSpan">
+  <block scheme="Link" region="LinkText" priority="low"
+  start="/(?{start}(?{LinkMark}!?\[))/" end="/(?{end}(?{LinkMark}\](?:\([^)]*\)| ?\[[^\]]*\])?))|%CellEnd;/"/>
+</scheme>
+
+<scheme name="CellBase">
+  <inherit scheme="Wrap"/>
+  <inherit scheme="Escape"/>
+  <inherit scheme="CellCodeSpan"/>
+  <regexp match="/\[([ xX])\]/" region="ListMark"/>
+  <inherit scheme="CellLinkSpan"/>
+  <inherit scheme="Template"/>
+  <inherit scheme="HtmlBlock"/>
+  <inherit scheme="Html"/>
+</scheme>
+
+<scheme name="CellEmSpan">
+  <block scheme="CellStrongSpan" region="EmText" priority="low"
+  start="/(?{start}\*)[^\s*]?=/" end="/[^\s*]?#1(?{end}\*)|%CellEnd;/"/>
+
+  <block scheme="CellStrongSpan" region="EmText"
+  start="/(?:^|\s?#1)(?{start}_)[^\s_]?=/" end="/[^\s_]?#1(?{end}_)(?:$|\W?=)|%CellEnd;/"/>
+
+  <inherit scheme="CellBase"/>
+</scheme>
+
+<scheme name="CellStrongSpan">
+  <block scheme="CellEmSpan" region="StrongText"
+  start="/(?{start}\*{2,3})[^\s*]?=/" end="/[^\s*]?#1(?{end}\y{start})|%CellEnd;/"/>
+
+  <block scheme="CellEmSpan" region="StrongText"
+  start="/(?:^|\s?#1)(?{start}_{2,3})[^\s_]?=/" end="/[^\s_]?#1(?{end}\y{start})(?:$|\W?=)|%CellEnd;/"/>
+
+  <inherit scheme="CellBase"/>
+</scheme>
+
+<scheme name="TableRow">
+  <inherit scheme="CellBase"/>
+  <inherit scheme="CellEmSpan"/>
+  <inherit scheme="CellStrongSpan"/>
+  <regexp match="/\|/" region="ShownMark"/>
+</scheme>
+
 <scheme name="Text">
   <inherit scheme="Base"/>
   <inherit scheme="EmSpan"/>
@@ -508,7 +563,7 @@ Contributors:
 
   <regexp match="/^ {,3}(?:\|?\s*:?-+:?\s*){2,}\|?\s*$/" region="Rule"/>
 
-  <block scheme="Text"
+  <block scheme="TableRow"
   start="/^ {,3}\|?=/" end="/$/"/>
 
   <block scheme="Para"
