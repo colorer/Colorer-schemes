@@ -1,0 +1,103 @@
+﻿  0: <span class='requirements-Comment def-Comment def-Syntax'># -*- coding: utf-8 -*-</span>
+  1: <span class='requirements-Comment def-Comment def-Syntax'># pip requirements file</span>
+  2: <span class='requirements-Comment def-Comment def-Syntax'># https://pip.pypa.io/en/stable/reference/requirements-file-format/</span>
+  3: 
+  4: <span class='requirements-Comment def-Comment def-Syntax'># bare names</span>
+  5: <span class='requirements-Package def-String'>pytest</span>
+  6: <span class='requirements-Package def-String'>pytest-cov</span>
+  7: <span class='requirements-Package def-String'>beautifulsoup4</span>
+  8: <span class='requirements-Package def-String'>A</span>
+  9: <span class='requirements-Package def-String'>3to2</span>
+ 10: 
+ 11: <span class='requirements-Comment def-Comment def-Syntax'># specifiers</span>
+ 12: <span class='requirements-Package def-String'>docopt</span> <span class='requirements-Operator def-Operator def-Symbol'>==</span> <span class='requirements-Version def-Number'>0.6.1</span>
+ 13: <span class='requirements-Package def-String'>keyring</span><span class='requirements-Operator def-Operator def-Symbol'>>=</span><span class='requirements-Version def-Number'>4.1.1</span>
+ 14: <span class='requirements-Package def-String'>coverage</span> <span class='requirements-Operator def-Operator def-Symbol'>!=</span> <span class='requirements-Version def-Number'>3.5</span>
+ 15: <span class='requirements-Package def-String'>Mopidy-Dirble</span> <span class='requirements-Operator def-Operator def-Symbol'>~=</span> <span class='requirements-Version def-Number'>1.1</span>
+ 16: <span class='requirements-Package def-String'>SomeProject</span><span class='requirements-Operator def-Operator def-Symbol'>>=</span><span class='requirements-Version def-Number'>1.2.3</span><span class='requirements-Symbol def-Symbol'>,</span><span class='requirements-Operator def-Operator def-Symbol'>&lt;</span><span class='requirements-Version def-Number'>2.0</span>
+ 17: <span class='requirements-Package def-String'>SomeProject</span> <span class='requirements-Symbol def-Symbol'>(</span><span class='requirements-Operator def-Operator def-Symbol'>>=</span><span class='requirements-Version def-Number'>1.2.3</span><span class='requirements-Symbol def-Symbol'>,</span> <span class='requirements-Operator def-Operator def-Symbol'>&lt;</span><span class='requirements-Version def-Number'>2.0</span><span class='requirements-Symbol def-Symbol'>)</span>
+ 18: <span class='requirements-Package def-String'>SomeProject</span><span class='requirements-Operator def-Operator def-Symbol'>==</span><span class='requirements-Version def-Number'>1!2.0.0</span>
+ 19: <span class='requirements-Package def-String'>SomeProject</span><span class='requirements-Operator def-Operator def-Symbol'>==</span><span class='requirements-Version def-Number'>1.4.*</span>
+ 20: <span class='requirements-Package def-String'>SomeProject</span><span class='requirements-Operator def-Operator def-Symbol'>==</span><span class='requirements-Version def-Number'>1.0a1</span>
+ 21: <span class='requirements-Package def-String'>SomeProject</span><span class='requirements-Operator def-Operator def-Symbol'>==</span><span class='requirements-Version def-Number'>1.0rc1.post1.dev2</span>
+ 22: <span class='requirements-Package def-String'>SomeProject</span><span class='requirements-Operator def-Operator def-Symbol'>==</span><span class='requirements-Version def-Number'>1.0+ubuntu.1</span>
+ 23: <span class='requirements-Package def-String'>SomeProject</span><span class='requirements-Operator def-Operator def-Symbol'>===</span><span class='requirements-Version def-Number'>1.0.0-legacy</span>
+ 24: <span class='requirements-Package def-String'>SomeProject</span><span class='requirements-Operator def-Operator def-Symbol'>===</span><span class='requirements-Version def-Number'>arbitrary_string</span>
+ 25: <span class='requirements-Package def-String'>2020-resolver</span>
+ 26: 
+ 27: <span class='requirements-Comment def-Comment def-Syntax'># extras</span>
+ 28: <span class='requirements-Package def-String'>requests</span><span class='requirements-Symbol def-Symbol'>[</span><span class='requirements-Extra def-Parameter'>security</span><span class='requirements-Symbol def-Symbol'>]</span>
+ 29: <span class='requirements-Package def-String'>requests</span><span class='requirements-Symbol def-Symbol'>[</span><span class='requirements-Extra def-Parameter'>security</span><span class='requirements-Symbol def-Symbol'>,</span> <span class='requirements-Extra def-Parameter'>tests</span><span class='requirements-Symbol def-Symbol'>]</span>
+ 30: <span class='requirements-Package def-String'>pkg</span><span class='requirements-Symbol def-Symbol'>[</span><span class='requirements-Extra def-Parameter'>dev</span><span class='requirements-Symbol def-Symbol'>]</span><span class='requirements-Operator def-Operator def-Symbol'>>=</span><span class='requirements-Version def-Number'>1.0</span>
+ 31: 
+ 32: <span class='requirements-Comment def-Comment def-Syntax'># environment markers</span>
+ 33: <span class='requirements-Package def-String'>SomeProject</span> <span class='requirements-Operator def-Operator def-Symbol'>==</span> <span class='requirements-Version def-Number'>5.4</span> <span class='requirements-Symbol def-Symbol'>;</span> <span class='requirements-Marker def-KeywordStrong def-Keyword'>python_version</span> <span class='requirements-Operator def-Operator def-Symbol'>&lt;</span> <span class='def-StringEdge def-String'>'</span><span class='requirements-String def-String'>3.8</span><span class='def-StringEdge def-String'>'</span>
+ 34: <span class='requirements-Package def-String'>SomeProject</span><span class='requirements-Symbol def-Symbol'>;</span> <span class='requirements-Marker def-KeywordStrong def-Keyword'>sys_platform</span> <span class='requirements-Operator def-Operator def-Symbol'>==</span> <span class='def-StringEdge def-String'>"</span><span class='requirements-String def-String'>win32</span><span class='def-StringEdge def-String'>"</span>
+ 35: <span class='requirements-Package def-String'>pkg</span><span class='requirements-Operator def-Operator def-Symbol'>>=</span><span class='requirements-Version def-Number'>1.0</span><span class='requirements-Symbol def-Symbol'>;</span> <span class='requirements-Symbol def-Symbol'>(</span><span class='requirements-Marker def-KeywordStrong def-Keyword'>python_version</span> <span class='requirements-Operator def-Operator def-Symbol'>>=</span> <span class='def-StringEdge def-String'>"</span><span class='requirements-String def-String'>3.8</span><span class='def-StringEdge def-String'>"</span> <span class='requirements-Marker def-KeywordStrong def-Keyword'>or</span> <span class='requirements-Marker def-KeywordStrong def-Keyword'>sys_platform</span> <span class='requirements-Operator def-Operator def-Symbol'>==</span> <span class='def-StringEdge def-String'>"</span><span class='requirements-String def-String'>win32</span><span class='def-StringEdge def-String'>"</span><span class='requirements-Symbol def-Symbol'>)</span> <span class='requirements-Marker def-KeywordStrong def-Keyword'>and</span> <span class='requirements-Marker def-KeywordStrong def-Keyword'>extra</span> <span class='requirements-Operator def-Operator def-Symbol'>==</span> <span class='def-StringEdge def-String'>"</span><span class='requirements-String def-String'>dev</span><span class='def-StringEdge def-String'>"</span>
+ 36: <span class='requirements-Package def-String'>pkg</span><span class='requirements-Symbol def-Symbol'>;</span> <span class='requirements-Marker def-KeywordStrong def-Keyword'>python_version</span> <span class='requirements-Marker def-KeywordStrong def-Keyword'>in</span> <span class='def-StringEdge def-String'>"</span><span class='requirements-String def-String'>3.6 3.7 3.8</span><span class='def-StringEdge def-String'>"</span> <span class='requirements-Marker def-KeywordStrong def-Keyword'>and</span> <span class='requirements-Marker def-KeywordStrong def-Keyword'>os_name</span> <span class='requirements-Marker def-KeywordStrong def-Keyword'>not</span> <span class='requirements-Marker def-KeywordStrong def-Keyword'>in</span> <span class='def-StringEdge def-String'>"</span><span class='requirements-String def-String'>nt</span><span class='def-StringEdge def-String'>"</span>
+ 37: <span class='requirements-Package def-String'>pkg</span><span class='requirements-Symbol def-Symbol'>;</span> <span class='requirements-Marker def-KeywordStrong def-Keyword'>python_full_version</span> <span class='requirements-Operator def-Operator def-Symbol'>==</span> <span class='def-StringEdge def-String'>"</span><span class='requirements-String def-String'>3.11.4 (main)</span><span class='def-StringEdge def-String'>"</span>
+ 38: 
+ 39: <span class='requirements-Comment def-Comment def-Syntax'># direct references</span>
+ 40: <span class='requirements-Package def-String'>SomeProject</span> <span class='requirements-Operator def-Operator def-Symbol'>@</span> <span class='requirements-URL def-URL def-URI'>file://</span><span class='requirements-URL def-URL def-URI'>/somewhere/over/the/rainbow</span>
+ 41: <span class='requirements-Package def-String'>SomeProject</span> <span class='requirements-Operator def-Operator def-Symbol'>@</span> <span class='requirements-URL def-URL def-URI'>https://</span><span class='requirements-URL def-URL def-URI'>example.com/somepackage-1.0-py3-none-any.whl</span>
+ 42: <span class='requirements-Package def-String'>SomeProject</span><span class='requirements-Symbol def-Symbol'>[</span><span class='requirements-Extra def-Parameter'>extra</span><span class='requirements-Symbol def-Symbol'>]</span> <span class='requirements-Operator def-Operator def-Symbol'>@</span> <span class='requirements-URL def-URL def-URI'>git+https://</span><span class='requirements-URL def-URL def-URI'>git.example.com/SomeProject.git@master</span>
+ 43: <span class='requirements-Package def-String'>SomeProject</span> <span class='requirements-Operator def-Operator def-Symbol'>@</span> <span class='requirements-URL def-URL def-URI'>git+ssh://</span><span class='requirements-URL def-URL def-URI'>git@github.com/user/repo.git@v1.0</span>
+ 44: <span class='requirements-Package def-String'>Private</span> <span class='requirements-Operator def-Operator def-Symbol'>@</span> <span class='requirements-URL def-URL def-URI'>https://</span><span class='requirements-Var def-Var'>${USER}</span><span class='requirements-URL def-URL def-URI'>:</span><span class='requirements-Var def-Var'>${TOKEN}</span><span class='requirements-URL def-URL def-URI'>@example.com/simple/private-1.0.whl</span> <span class='requirements-Symbol def-Symbol'>;</span> <span class='requirements-Marker def-KeywordStrong def-Keyword'>python_version</span> <span class='requirements-Operator def-Operator def-Symbol'>>=</span> <span class='def-StringEdge def-String'>"</span><span class='requirements-String def-String'>3.8</span><span class='def-StringEdge def-String'>"</span>
+ 45: 
+ 46: <span class='requirements-Comment def-Comment def-Syntax'># vcs, archives, local paths</span>
+ 47: <span class='requirements-URL def-URL def-URI'>git+https://</span><span class='requirements-URL def-URL def-URI'>github.com/pypa/sampleproject.git@v1.0#egg=sampleproject</span>
+ 48: <span class='requirements-URL def-URL def-URI'>hg+https://</span><span class='requirements-URL def-URL def-URI'>hg.example.com/MyProject@v1.0#egg=MyProject</span>
+ 49: <span class='requirements-URL def-URL def-URI'>svn+svn://</span><span class='requirements-URL def-URL def-URI'>svn.example.com/svn/MyProject/trunk@2019#egg=MyProject</span>
+ 50: <span class='requirements-URL def-URL def-URI'>bzr+lp:</span><span class='requirements-URL def-URL def-URI'>myproject#egg=myproject</span>
+ 51: <span class='requirements-URL def-URL def-URI'>git@github.com:</span><span class='requirements-URL def-URL def-URI'>org/repo.git@v1.0</span>
+ 52: <span class='requirements-URL def-URL def-URI'>https://</span><span class='requirements-URL def-URL def-URI'>github.com/pypa/pip/archive/22.2.2.zip</span>
+ 53: <span class='requirements-Path def-Path def-URI'>./downloads/numpy-1.9.2-cp34-none-win32.whl</span>
+ 54: <span class='requirements-Path def-Path def-URI'>../wheels/demo.whl</span>
+ 55: <span class='requirements-Path def-Path def-URI'>/opt/wheels/demo.tar.gz</span>
+ 56: <span class='requirements-Path def-Path def-URI'>.\wheels\demo.whl</span>
+ 57: <span class='requirements-Path def-Path def-URI'>C:\wheels\demo.zip</span>
+ 58: <span class='requirements-Path def-Path def-URI'>wheels/demo.tgz</span>
+ 59: <span class='requirements-Path def-Path def-URI'>numpy-1.9.2-cp34-none-win32.whl</span>
+ 60: 
+ 61: <span class='requirements-Comment def-Comment def-Syntax'># includes, constraints, editable installs</span>
+ 62: <span class='requirements-Option def-Keyword'>-r</span> <span class='requirements-Path def-Path def-URI'>other-requirements.txt</span>
+ 63: <span class='requirements-Option def-Keyword'>--requirement</span> <span class='requirements-Path def-Path def-URI'>./base.txt</span>
+ 64: <span class='requirements-Option def-Keyword'>-c</span> <span class='requirements-Path def-Path def-URI'>constraints.txt</span>
+ 65: <span class='requirements-Option def-Keyword'>--constraint</span><span class='requirements-Symbol def-Symbol'>=</span><span class='requirements-Path def-Path def-URI'>constraints.txt</span>
+ 66: <span class='requirements-Option def-Keyword'>-e</span> <span class='requirements-Path def-Path def-URI'>.</span>
+ 67: <span class='requirements-Option def-Keyword'>-e</span> <span class='requirements-Path def-Path def-URI'>..</span>
+ 68: <span class='requirements-Option def-Keyword'>-e</span> <span class='requirements-Path def-Path def-URI'>../src/mypackage</span>
+ 69: <span class='requirements-Option def-Keyword'>-e</span><span class='requirements-Path def-Path def-URI'>.</span><span class='requirements-Symbol def-Symbol'>[</span><span class='requirements-Extra def-Parameter'>dev</span><span class='requirements-Symbol def-Symbol'>]</span>
+ 70: <span class='requirements-Option def-Keyword'>--editable</span><span class='requirements-Symbol def-Symbol'>=</span><span class='requirements-URL def-URL def-URI'>git+https://</span><span class='requirements-URL def-URL def-URI'>github.com/pypa/sampleproject.git#egg=sampleproject</span>
+ 71: <span class='requirements-Option def-Keyword'>-e</span> <span class='requirements-URL def-URL def-URI'>git+https://</span><span class='requirements-URL def-URL def-URI'>github.com/foo/bar.git@master#egg=bar&amp;subdirectory=pkg</span>
+ 72: 
+ 73: <span class='requirements-Comment def-Comment def-Syntax'># index, links, binary selection</span>
+ 74: <span class='requirements-Option def-Keyword'>--index-url</span> <span class='requirements-URL def-URL def-URI'>https://</span><span class='requirements-URL def-URL def-URI'>download.zope.org/ppix</span>
+ 75: <span class='requirements-Option def-Keyword'>-i</span> <span class='requirements-URL def-URL def-URI'>https://</span><span class='requirements-URL def-URL def-URI'>pypi.org/simple</span>
+ 76: <span class='requirements-Option def-Keyword'>--extra-index-url</span> <span class='requirements-URL def-URL def-URI'>https://</span><span class='requirements-URL def-URL def-URI'>download.example.com/index</span>
+ 77: <span class='requirements-Option def-Keyword'>--no-index</span>
+ 78: <span class='requirements-Option def-Keyword'>--find-links</span> <span class='requirements-URL def-URL def-URI'>file://</span><span class='requirements-URL def-URL def-URI'>/path/to/local/archives</span>
+ 79: <span class='requirements-Option def-Keyword'>-f</span> <span class='requirements-Path def-Path def-URI'>./wheels</span>
+ 80: <span class='requirements-Option def-Keyword'>--trusted-host</span> <span class='requirements-Package def-String'>pypi.example.com</span>
+ 81: <span class='requirements-Option def-Keyword'>--trusted-host</span><span class='requirements-Symbol def-Symbol'>=</span><span class='requirements-Var def-Var'>${PIP_HOST}</span>
+ 82: <span class='requirements-Option def-Keyword'>--pre</span>
+ 83: <span class='requirements-Option def-Keyword'>--require-hashes</span>
+ 84: <span class='requirements-Option def-Keyword'>--no-require-hashes</span>
+ 85: <span class='requirements-Option def-Keyword'>--prefer-binary</span>
+ 86: <span class='requirements-Option def-Keyword'>--no-binary</span> <span class='requirements-Constant def-Constant def-Keyword'>:all:</span>
+ 87: <span class='requirements-Option def-Keyword'>--only-binary</span> <span class='requirements-Constant def-Constant def-Keyword'>:none:</span>
+ 88: <span class='requirements-Option def-Keyword'>--no-binary</span><span class='requirements-Symbol def-Symbol'>=</span><span class='requirements-Package def-String'>numpy</span><span class='requirements-Symbol def-Symbol'>,</span><span class='requirements-Package def-String'>scipy</span>
+ 89: <span class='requirements-Option def-Keyword'>--all-releases</span> <span class='requirements-Constant def-Constant def-Keyword'>:all:</span>
+ 90: <span class='requirements-Option def-Keyword'>--only-final</span> <span class='requirements-Package def-String'>SomeProject</span>
+ 91: <span class='requirements-Option def-Keyword'>--use-feature</span><span class='requirements-Symbol def-Symbol'>=</span><span class='requirements-Package def-String'>fast-deps</span>
+ 92: <span class='requirements-Option def-Keyword'>--config-settings</span> <span class='requirements-Package def-String'>editable_mode</span><span class='requirements-Symbol def-Symbol'>=</span><span class='requirements-Package def-String'>compat</span>
+ 93: <span class='requirements-Option def-Keyword'>--config-settings</span><span class='requirements-Symbol def-Symbol'>=</span><span class='def-StringEdge def-String'>"</span><span class='requirements-String def-String'>--build-option=--debug</span><span class='def-StringEdge def-String'>"</span>
+ 94: 
+ 95: <span class='requirements-Comment def-Comment def-Syntax'># hashes and line continuation</span>
+ 96: <span class='requirements-Package def-String'>FooProject</span><span class='requirements-Operator def-Operator def-Symbol'>==</span><span class='requirements-Version def-Number'>1.2</span> <span class='requirements-Continue def-SymbolStrong def-Symbol'>\</span>
+ 97:     <span class='requirements-Option def-Keyword'>--hash</span><span class='requirements-Symbol def-Symbol'>=</span><span class='requirements-Hash def-NumberHex def-Number'>sha256:2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824</span> <span class='requirements-Continue def-SymbolStrong def-Symbol'>\</span>
+ 98:     <span class='requirements-Option def-Keyword'>--hash</span> <span class='requirements-Hash def-NumberHex def-Number'>sha512:DEADBEEF</span>
+ 99: 
+100:     <span class='requirements-Comment def-Comment def-Syntax'># indented comment</span>
+101: <span class='requirements-Package def-String'>requests</span><span class='requirements-Operator def-Operator def-Symbol'>>=</span><span class='requirements-Version def-Number'>2.28.0</span>  <span class='requirements-Comment def-Comment def-Syntax'># pinned below in the lock step</span>
+102: 

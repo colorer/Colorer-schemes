@@ -1,0 +1,102 @@
+# -*- coding: utf-8 -*-
+# pip requirements file
+# https://pip.pypa.io/en/stable/reference/requirements-file-format/
+
+# bare names
+pytest
+pytest-cov
+beautifulsoup4
+A
+3to2
+
+# specifiers
+docopt == 0.6.1
+keyring>=4.1.1
+coverage != 3.5
+Mopidy-Dirble ~= 1.1
+SomeProject>=1.2.3,<2.0
+SomeProject (>=1.2.3, <2.0)
+SomeProject==1!2.0.0
+SomeProject==1.4.*
+SomeProject==1.0a1
+SomeProject==1.0rc1.post1.dev2
+SomeProject==1.0+ubuntu.1
+SomeProject===1.0.0-legacy
+SomeProject===arbitrary_string
+2020-resolver
+
+# extras
+requests[security]
+requests[security, tests]
+pkg[dev]>=1.0
+
+# environment markers
+SomeProject == 5.4 ; python_version < '3.8'
+SomeProject; sys_platform == "win32"
+pkg>=1.0; (python_version >= "3.8" or sys_platform == "win32") and extra == "dev"
+pkg; python_version in "3.6 3.7 3.8" and os_name not in "nt"
+pkg; python_full_version == "3.11.4 (main)"
+
+# direct references
+SomeProject @ file:///somewhere/over/the/rainbow
+SomeProject @ https://example.com/somepackage-1.0-py3-none-any.whl
+SomeProject[extra] @ git+https://git.example.com/SomeProject.git@master
+SomeProject @ git+ssh://git@github.com/user/repo.git@v1.0
+Private @ https://${USER}:${TOKEN}@example.com/simple/private-1.0.whl ; python_version >= "3.8"
+
+# vcs, archives, local paths
+git+https://github.com/pypa/sampleproject.git@v1.0#egg=sampleproject
+hg+https://hg.example.com/MyProject@v1.0#egg=MyProject
+svn+svn://svn.example.com/svn/MyProject/trunk@2019#egg=MyProject
+bzr+lp:myproject#egg=myproject
+git@github.com:org/repo.git@v1.0
+https://github.com/pypa/pip/archive/22.2.2.zip
+./downloads/numpy-1.9.2-cp34-none-win32.whl
+../wheels/demo.whl
+/opt/wheels/demo.tar.gz
+.\wheels\demo.whl
+C:\wheels\demo.zip
+wheels/demo.tgz
+numpy-1.9.2-cp34-none-win32.whl
+
+# includes, constraints, editable installs
+-r other-requirements.txt
+--requirement ./base.txt
+-c constraints.txt
+--constraint=constraints.txt
+-e .
+-e ..
+-e ../src/mypackage
+-e.[dev]
+--editable=git+https://github.com/pypa/sampleproject.git#egg=sampleproject
+-e git+https://github.com/foo/bar.git@master#egg=bar&subdirectory=pkg
+
+# index, links, binary selection
+--index-url https://download.zope.org/ppix
+-i https://pypi.org/simple
+--extra-index-url https://download.example.com/index
+--no-index
+--find-links file:///path/to/local/archives
+-f ./wheels
+--trusted-host pypi.example.com
+--trusted-host=${PIP_HOST}
+--pre
+--require-hashes
+--no-require-hashes
+--prefer-binary
+--no-binary :all:
+--only-binary :none:
+--no-binary=numpy,scipy
+--all-releases :all:
+--only-final SomeProject
+--use-feature=fast-deps
+--config-settings editable_mode=compat
+--config-settings="--build-option=--debug"
+
+# hashes and line continuation
+FooProject==1.2 \
+    --hash=sha256:2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824 \
+    --hash sha512:DEADBEEF
+
+    # indented comment
+requests>=2.28.0  # pinned below in the lock step
