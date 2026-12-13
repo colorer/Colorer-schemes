@@ -23,6 +23,7 @@
 - [markdown] a table delimiter without a leading `|` starts a table, so a cell span does not color the next rows
 - [markdown] a table inside a list item ends a cell span at `|`, so it does not color the next rows of the item
 - [markdown] a block quote parses inline emphasis, strong text, code, links and pipes
+- [markdown] a raw `|` in a table cell splits a link, including inside the destination; an escaped `\|` stays in the link
 - [markdown] emphasis, strong text, links and code opened in a table cell no longer color the following rows
 - [hrd] returned hrd `Black from Alex Yaroslavsky`
 

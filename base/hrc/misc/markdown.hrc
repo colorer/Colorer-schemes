@@ -414,8 +414,9 @@ Contributors:
 </scheme>
 
 <scheme name="CellLinkSpan">
+  <!-- A raw | splits the cell, including inside a destination. \| stays in the link. -->
   <block scheme="Link" region="LinkText" priority="low"
-  start="/(?{start}(?{LinkMark}!?\[))/" end="/(?{end}(?{LinkMark}\](?:\([^)]*\)| ?\[[^\]]*\])?))|%CellEnd;/"/>
+  start="/(?{start}(?{LinkMark}!?\[))/" end="/(?{end}(?{LinkMark}\](?:\((?:\\.|[^)\|])*\)| ?\[(?:\\.|[^\]\|])*\])?))|%CellEnd;/"/>
 </scheme>
 
 <scheme name="CellBase">
