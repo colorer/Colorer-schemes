@@ -143,13 +143,14 @@ Contributors:
 <entity name="QuoteMark" value="(?{QuoteMark}&gt;(?: *&gt;)*)"/>
 <entity name="Ref" value=" {,3}\[[^\]]+\]:"/>
 <entity name="Rule" value=" {,3}(?:(?:\*\s*){3,}$|(?:-\s*){3,}$|(?:_\s*){3,}$)"/>
+<entity name="DelimRow" value=" {,3}(?:\|?\s*:?-+:?\s*){2,}\|?\s*$"/>
 <entity name="URI" value="(?:http|https|ftp|file):\/\/[^&gt;]*"/>
 <entity name="Html" value="(?:ADDRESS|ARTICLE|ASIDE|BASE|BASEFONT|BLOCKQUOTE|BODY|CAPTION|CENTER|COL|COLGROUP|DD|DETAILS|DIALOG|DIR|DIV|DL|DT|FIELDSET|FIGCAPTION|FIGURE|FOOTER|FORM|FRAME|FRAMESET|H1|H2|H3|H4|H5|H6|HEAD|HEADER|HR|HTML|IFRAME|LEGEND|LI|LINK|MAIN|MENU|MENUITEM|NAV|NOFRAMES|OL|OPTGROUP|OPTION|P|PARAM|SECTION|SOURCE|SUMMARY|TABLE|TBODY|TD|TFOOT|TH|THEAD|TITLE|TR|TRACK|UL)"/>
 
 <entity name="Top" value="^(?:\s*$|%Rule;|%Head;|%Ref;|%Abbr;)"/>
 <entity name="Blank" value="^\s*$"/>
 <entity name="LEnd" value="^(?:%Top;|\s*%List2;|{,3}%Fence;|%i3;%Quote;)?="/>
-<entity name="PEnd" value="^(?:%Top;| {,3}:\s+\S|{,3}%Fence;|%i3;%Quote;)?="/>
+<entity name="PEnd" value="^(?:%Top;|%DelimRow;| {,3}:\s+\S|{,3}%Fence;|%i3;%Quote;)?="/>
 
 <scheme name="Escape">
   <regexp match="/(?{Escape}\\([\!\&quot;\#\$\%\&amp;\'\(\)\*\+\,\-\.\/\:\;\&lt;\=\&gt;\?\@\[\\\]\^\_\`\{\|\}\~]|$))/"/>
@@ -467,11 +468,12 @@ Contributors:
 
 <!-- a run of | rows; the first one is the header -->
 <scheme name="Table">
-  <regexp match="/^ {,3}(?:\|?\s*:?-+:?\s*){2,}\|?\s*$/" region="TableRule"/>
+  <regexp match="/^%DelimRow;/" region="TableRule"/>
   <block scheme="TableRow" region="TableHead"
   start="/~/" end="/$/"/>
+  <!-- A body row may omit the leading pipe: "a | b". Zero-width, so the cell text stays in TableRow. -->
   <block scheme="TableRow"
-  start="/^ {,3}\|?=/" end="/$/"/>
+  start="/^( {,3}[^|]*\|)?=/" end="/$/"/>
 </scheme>
 
 <scheme name="Text">
@@ -642,12 +644,15 @@ Contributors:
   <block scheme="List"
   start="/(?{start}%i3;%ListMark;)/" end="/(?{end})/"/>
 
-  <!-- Pipe lines open Table before the bare delimiter Rule.
-       A delimiter with a leading pipe is TableRule, and the next pipe row stays a body row. -->
+  <!-- A leading pipe, or a delimiter row, opens Table.
+       Later lines stay in the table while they contain a pipe.
+       A paragraph ends before a delimiter row, so "see foo | bar" is not a table. -->
   <block scheme="Table"
-  start="/^ {,3}\|?=/" end="/^( {,3}\|)?!/"/>
+  start="/^ {,3}\|?=/" end="/^( {,3}[^|]*\|)?!/"/>
+  <block scheme="Table"
+  start="/^(%DelimRow;)?=/" end="/^( {,3}[^|]*\|)?!/"/>
 
-  <regexp match="/^ {,3}(?:\|?\s*:?-+:?\s*){2,}\|?\s*$/" region="Rule"/>
+  <regexp match="/^%DelimRow;/" region="Rule"/>
 
   <block scheme="Para"
   start="/\M(?{start}%i3;)\S/" end="/(?{end})%PEnd;/"/>

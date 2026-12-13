@@ -20,6 +20,7 @@
 - [markdown] `[ ]` / `[x]` is a task marker only at the start of a list item
 - [markdown] seven or more leading `#` are not an ATX heading
 - [markdown] `***both***` and `___both___` keep an inner emphasis mark
+- [markdown] a table delimiter without a leading `|` starts a table, so a cell span does not color the next rows
 - [markdown] emphasis, strong text, links and code opened in a table cell no longer color the following rows
 - [hrd] returned hrd `Black from Alex Yaroslavsky`
 
