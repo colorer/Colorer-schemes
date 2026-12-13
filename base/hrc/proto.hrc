@@ -738,6 +738,10 @@
         <location link="scripts/avisynth.hrc" />
         <filename>/\.avsi?$/i</filename>
     </prototype>
+    <prototype name="asterisk" group="scripts" description="Asterisk dialplan">
+        <location link="scripts/asterisk.hrc" />
+        <filename weight="4">/^extensions[^\/]*\.conf$/i</filename>
+    </prototype>
     <prototype name="config" group="scripts" description="Config, INI and CTL">
         <location link="scripts/config.hrc" />
         <filename>/\.(ctl|tpl|ini|cfg|inf|srg|conf|types|tab|dof|dsk|lng|editorconfig)$/i</filename>
