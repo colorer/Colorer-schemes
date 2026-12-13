@@ -316,8 +316,6 @@ Contributors:
   <inherit scheme="Wrap"/>
   <inherit scheme="Escape"/>
   <inherit scheme="CodeSpan"/>
-  <regexp match="/\[ \]/" region="TaskOpen"/>
-  <regexp match="/\[[xX]\]/" region="TaskDone"/>
   <inherit scheme="LinkSpan"/>
   <inherit scheme="Template"/>
   <inherit scheme="HtmlBlock"/>
@@ -397,8 +395,6 @@ Contributors:
   <inherit scheme="Wrap"/>
   <inherit scheme="Escape"/>
   <inherit scheme="CellCodeSpan"/>
-  <regexp match="/\[ \]/" region="TaskOpen"/>
-  <regexp match="/\[[xX]\]/" region="TaskDone"/>
   <inherit scheme="CellLinkSpan"/>
   <inherit scheme="Template"/>
   <inherit scheme="HtmlBlock"/>
@@ -447,6 +443,13 @@ Contributors:
   <inherit scheme="StrongSpan"/>
 </scheme>
 
+<!-- GFM task marker: first thing in the item, then whitespace or end of line. -->
+<scheme name="ItemText">
+  <regexp match="/~\[ \](\s|$)?=/" region="TaskOpen"/>
+  <regexp match="/~\[[xX]\](\s|$)?=/" region="TaskDone"/>
+  <inherit scheme="Text"/>
+</scheme>
+
 <scheme name="Para">
   <inherit scheme="Text">
     <virtual scheme="CodeSpan" subst-scheme="PCodeSpan"/>
@@ -489,7 +492,7 @@ Contributors:
   <block scheme="Template" region="Code"
   start="/(?{start}^ {16,}|\t{4,})/" end="/(?{end})\M%i15;\S/"/>
 
-  <block scheme="Text" region="ListText"
+  <block scheme="ItemText" region="ListText"
   start="/(?{start}%s12;%ListMark;)/" end="/(?{end})\M(?:%Top;|^\s*%List2;|%x4;{,3}%Fence;|%i19;%Quote;)/"/>
 
   <block scheme="Text" region="ListText"
@@ -497,7 +500,7 @@ Contributors:
 </scheme>
 
 <scheme name="List3">
-  <block scheme="Text" region="ListText"
+  <block scheme="ItemText" region="ListText"
   start="/~/" end="/\M(?:%Top;|%i15;%List2;|%x4;{,3}%Fence;|%i15;%Quote;)/"/>
 
   <block scheme="Item3"
@@ -525,7 +528,7 @@ Contributors:
 </scheme>
 
 <scheme name="List2">
-  <block scheme="Text" region="ListText"
+  <block scheme="ItemText" region="ListText"
   start="/~/" end="/\M(?:%Top;|%i11;%List2;|%x4;{,2}%Fence;|%i11;%Quote;)/"/>
 
   <block scheme="Item2"
@@ -553,7 +556,7 @@ Contributors:
 </scheme>
 
 <scheme name="List">
-  <block scheme="Text" region="ListText"
+  <block scheme="ItemText" region="ListText"
   start="/~/" end="/\M(?:%Top;|%i7;%List2;|%x4;{,1}%Fence;|%i7;%Quote;)/"/>
 
   <block scheme="Item"
