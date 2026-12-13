@@ -602,10 +602,12 @@ Contributors:
   <block scheme="List"
   start="/(?{start}%i3;%ListMark;)/" end="/(?{end})/"/>
 
-  <regexp match="/^ {,3}(?:\|?\s*:?-+:?\s*){2,}\|?\s*$/" region="Rule"/>
-
+  <!-- Pipe lines open Table before the bare delimiter Rule.
+       A delimiter with a leading pipe is TableRule, and the next pipe row stays a body row. -->
   <block scheme="Table"
   start="/^ {,3}\|?=/" end="/^( {,3}\|)?!/"/>
+
+  <regexp match="/^ {,3}(?:\|?\s*:?-+:?\s*){2,}\|?\s*$/" region="Rule"/>
 
   <block scheme="Para"
   start="/\M(?{start}%i3;)\S/" end="/(?{end})%PEnd;/"/>
