@@ -571,20 +571,20 @@ Contributors:
 
   <regexp match="/^(?{Rule}%Rule;)/"/>
 
-  <!-- Closing hashes take the opening level. A shared Head regexp would paint every tail HeadMark. -->
+  <!-- Closing hashes take the opening level. #{n}#?! so seven hashes are not a heading. -->
   <block scheme="Head" region="Head6Text"
-  start="/^(?{Head6Mark}#{6})/" end="/(?{Head6Mark}#+\s*)?$/"/>
+  start="/^(?{Head6Mark}#{6})#?!/" end="/(?{Head6Mark}#+\s*)?$/"/>
   <block scheme="Head" region="Head5Text"
-  start="/^(?{Head5Mark}#{5})/" end="/(?{Head5Mark}#+\s*)?$/"/>
+  start="/^(?{Head5Mark}#{5})#?!/" end="/(?{Head5Mark}#+\s*)?$/"/>
   <block scheme="Head" region="Head4Text"
-  start="/^(?{Head4Mark}#{4})/" end="/(?{Head4Mark}#+\s*)?$/"/>
+  start="/^(?{Head4Mark}#{4})#?!/" end="/(?{Head4Mark}#+\s*)?$/"/>
 
   <block scheme="Head" region="Head3Text"
-  start="/^(?{Head3Mark}#{3})(?{def:Outlined}.*)?=/" end="/(?{Head3Mark}#+\s*)?$/"/>
+  start="/^(?{Head3Mark}#{3})#?!(?{def:Outlined}.*)?=/" end="/(?{Head3Mark}#+\s*)?$/"/>
   <block scheme="Head" region="Head2Text"
-  start="/^(?{Head2Mark}#{2})(?{def:Outlined}.*)?=/" end="/(?{Head2Mark}#+\s*)?$/"/>
+  start="/^(?{Head2Mark}#{2})#?!(?{def:Outlined}.*)?=/" end="/(?{Head2Mark}#+\s*)?$/"/>
   <block scheme="Head" region="Head1Text"
-  start="/^(?{Head1Mark}#)(?{def:Outlined}.*)?=/" end="/(?{Head1Mark}#+\s*)?$/"/>
+  start="/^(?{Head1Mark}#)#?!(?{def:Outlined}.*)?=/" end="/(?{Head1Mark}#+\s*)?$/"/>
 
   <block scheme="Template" region="Code"
   start="/(?{start}^ {4,}|\t+)\S.*/" end="/(?{end})\M%i3;\S/"/>
