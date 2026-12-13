@@ -15,6 +15,20 @@
 ### Changed
 
 ### Fixed
+- [markdown] a fence indented 2 or 3 spaces under a list item (`- `, `1. `) keeps its language tag, and the next item, paragraph, or heading is markdown again; the same for the 6-7 and 10-11 space gaps
+- [markdown] a leading `|---|---|` is a table delimiter, so the next `|` row is not a header
+- [markdown] closing `#` of a heading uses the opening level (`Head1Mark`..`Head6Mark`)
+- [markdown] `[ ]` / `[x]` is a task marker only at the start of a list item
+- [markdown] seven or more leading `#` are not an ATX heading
+- [markdown] `***both***` and `___both___` keep an inner emphasis mark
+- [markdown] a table delimiter without a leading `|` starts a table, so a cell span does not color the next rows
+- [markdown] a table inside a list item ends a cell span at `|`, so it does not color the next rows of the item
+- [markdown] a block quote parses inline emphasis, strong text, code, links and pipes
+- [markdown] a raw `|` in a table cell splits a link, including inside the destination; an escaped `\|` stays in the link
+- [markdown] `#Title` without a space is not an ATX heading, and a closing `#` needs a space before it
+- [markdown] `{#anchor}` in a heading is an anchor; the spaces around it are not heading marks
+- [markdown] a block quote inside a list item parses inline emphasis, strong text, code and links
+- [markdown] a delimiter row inside a block quote starts a table, so a cell span ends at `|`
 - [markdown] emphasis, strong text, links and code opened in a table cell no longer color the following rows
 - [hrd] returned hrd `Black from Alex Yaroslavsky`
 
