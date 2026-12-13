@@ -16,6 +16,7 @@
 
 ### Fixed
 - [markdown] a leading `|---|---|` is a table delimiter, so the next `|` row is not a header
+- [markdown] closing `#` of a heading uses the opening level (`Head1Mark`..`Head6Mark`)
 - [markdown] emphasis, strong text, links and code opened in a table cell no longer color the following rows
 - [hrd] returned hrd `Black from Alex Yaroslavsky`
 
