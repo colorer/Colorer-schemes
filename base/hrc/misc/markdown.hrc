@@ -396,10 +396,9 @@ Contributors:
 </scheme>
 
 <scheme name="Quote">
-  <inherit scheme="HtmlBlock"/>
-  <inherit scheme="Wrap"/>
-  <inherit scheme="Escape"/>
-  <inherit scheme="Template"/>
+  <!-- Same inline as a paragraph: emphasis, code, links, pipes.
+       HtmlBlock, Wrap, Escape and Template come in through Text. -->
+  <inherit scheme="Text"/>
 </scheme>
 
 <!--
