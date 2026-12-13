@@ -15,6 +15,7 @@
 ### Changed
 
 ### Fixed
+- [markdown] a fence indented 2 or 3 spaces under a list item (`- `, `1. `) keeps its language tag, and the next item, paragraph, or heading is markdown again; the same for the 6-7 and 10-11 space gaps
 - [markdown] a leading `|---|---|` is a table delimiter, so the next `|` row is not a header
 - [markdown] closing `#` of a heading uses the opening level (`Head1Mark`..`Head6Mark`)
 - [markdown] `[ ]` / `[x]` is a task marker only at the start of a list item

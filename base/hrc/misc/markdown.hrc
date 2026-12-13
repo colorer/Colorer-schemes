@@ -546,7 +546,7 @@ Contributors:
   <block scheme="QuoteTable"
   start="/(%s12;%Quote; ?%DelimRow;)?=/" end="/^( {,3}[^|]*\|)?!/"/>
   <block scheme="Quote" region="QuoteText"
-  start="/(?{start}%s12;%QuoteMark;)/" end="/(?{end})\M(?:%Top;|^\s+%List1;|%x4;{,3}%Fence;|%i11;%Quote;|%s12;%Quote;)/"/>
+  start="/(?{start}%s12;%QuoteMark;)/" end="/(?{end})\M(?:%Top;|^\s+%List1;|%x4;{,3}%Fence;|^ {10,11}%Fence;|%i11;%Quote;|%s12;%Quote;)/"/>
 
   <inherit scheme="fenced"/>
 
@@ -557,18 +557,19 @@ Contributors:
   start="/(?{start}^ {16,}|\t{4,})/" end="/(?{end})\M%i15;\S/"/>
 
   <block scheme="ItemText" region="ListText"
-  start="/(?{start}%s12;%ListMark;)/" end="/(?{end})\M(?:%Top;|^\s*%List2;|%x4;{,3}%Fence;|%i19;%Quote;)/"/>
+  start="/(?{start}%s12;%ListMark;)/" end="/(?{end})\M(?:%Top;|^\s*%List2;|%x4;{,3}%Fence;|^ {10,11}%Fence;|%i19;%Quote;)/"/>
 
   <block scheme="Text" region="ListText"
-  start="/\M(?{start}%s12;)\S/" end="/(?{end})\M(?:%Top;|^\s*%List2;|%x4;{,3}%Fence;|%i15;%Quote;)/"/>
+  start="/\M(?{start}%s12;)\S/" end="/(?{end})\M(?:%Top;|^\s*%List2;|%x4;{,3}%Fence;|^ {10,11}%Fence;|%i15;%Quote;)/"/>
 </scheme>
 
 <scheme name="List3">
   <block scheme="ItemText" region="ListText"
-  start="/~/" end="/\M(?:%Top;|%i15;%List2;|%x4;{,3}%Fence;|%i15;%Quote;)/"/>
+  start="/~/" end="/\M(?:%Top;|%i15;%List2;|%x4;{,3}%Fence;|^ {10,11}%Fence;|%i15;%Quote;)/"/>
 
+  <!-- 10-11 spaces match %i11;\S. Leave that fence line for fenced. -->
   <block scheme="Item3"
-  start="//" end="/\M%i11;\S/"/>
+  start="//" end="/\M(?:^ {10,11}%Fence;)?!%i11;\S/"/>
 </scheme>
 
 <scheme name="Item2">
@@ -576,7 +577,7 @@ Contributors:
   <block scheme="QuoteTable"
   start="/(%s8;%Quote; ?%DelimRow;)?=/" end="/^( {,3}[^|]*\|)?!/"/>
   <block scheme="Quote" region="QuoteText"
-  start="/(?{start}%s8;%QuoteMark;)/" end="/(?{end})\M(?:%Top;|^\s+%List1;|%x4;{,2}%Fence;|%i7;%Quote;|%s8;%Quote;)/"/>
+  start="/(?{start}%s8;%QuoteMark;)/" end="/(?{end})\M(?:%Top;|^\s+%List1;|%x4;{,2}%Fence;|^ {6,7}%Fence;|%i7;%Quote;|%s8;%Quote;)/"/>
 
   <inherit scheme="fenced"/>
 
@@ -590,15 +591,16 @@ Contributors:
   start="/(?{start}%s8;%ListMark;)/" end="/(?{end})/"/>
 
   <block scheme="Text" region="ListText"
-  start="/\M(?{start}%s8;)\S/" end="/(?{end})\M(?:%Top;|^\s*%List2;|%x4;{,2}%Fence;|%i11;%Quote;)/"/>
+  start="/\M(?{start}%s8;)\S/" end="/(?{end})\M(?:%Top;|^\s*%List2;|%x4;{,2}%Fence;|^ {6,7}%Fence;|%i11;%Quote;)/"/>
 </scheme>
 
 <scheme name="List2">
   <block scheme="ItemText" region="ListText"
-  start="/~/" end="/\M(?:%Top;|%i11;%List2;|%x4;{,2}%Fence;|%i11;%Quote;)/"/>
+  start="/~/" end="/\M(?:%Top;|%i11;%List2;|%x4;{,2}%Fence;|^ {6,7}%Fence;|%i11;%Quote;)/"/>
 
+  <!-- 6-7 spaces match %i7;\S. Leave that fence line for fenced. -->
   <block scheme="Item2"
-  start="//" end="/\M%i7;\S/"/>
+  start="//" end="/\M(?:^ {6,7}%Fence;)?!%i7;\S/"/>
 </scheme>
 
 <scheme name="Item">
@@ -606,7 +608,7 @@ Contributors:
   <block scheme="QuoteTable"
   start="/(%s4;%Quote; ?%DelimRow;)?=/" end="/^( {,3}[^|]*\|)?!/"/>
   <block scheme="Quote" region="QuoteText"
-  start="/(?{start}%s4;%QuoteMark;)/" end="/(?{end})\M(?:%Top;|^\s+%List1;|%x4;%Fence;|%i3;%Quote;|%s4;%Quote;)/"/>
+  start="/(?{start}%s4;%QuoteMark;)/" end="/(?{end})\M(?:%Top;|^\s+%List1;|%x4;%Fence;|^ {2,3}%Fence;|%i3;%Quote;|%s4;%Quote;)/"/>
 
   <inherit scheme="fenced"/>
 
@@ -620,15 +622,16 @@ Contributors:
   start="/(?{start}%s4;%ListMark;)/" end="/(?{end})/"/>
 
   <block scheme="Text" region="ListText"
-  start="/\M(?{start}%s4;)\S/" end="/(?{end})\M(?:%Top;|^\s*%List2;|%x4;{,1}%Fence;|%s4;%Quote;)/"/>
+  start="/\M(?{start}%s4;)\S/" end="/(?{end})\M(?:%Top;|^\s*%List2;|%x4;{,1}%Fence;|^ {2,3}%Fence;|%s4;%Quote;)/"/>
 </scheme>
 
 <scheme name="List">
   <block scheme="ItemText" region="ListText"
-  start="/~/" end="/\M(?:%Top;|%i7;%List2;|%x4;{,1}%Fence;|%i7;%Quote;)/"/>
+  start="/~/" end="/\M(?:%Top;|%i7;%List2;|%x4;{,1}%Fence;|^ {2,3}%Fence;|%i7;%Quote;)/"/>
 
+  <!-- 2-3 spaces match %i3;\S. Leave that fence line for fenced. -->
   <block scheme="Item"
-  start="//" end="/\M%i3;\S/"/>
+  start="//" end="/\M(?:^ {2,3}%Fence;)?!%i3;\S/"/>
 </scheme>
 
 <scheme name="markdown">
