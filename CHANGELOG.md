@@ -24,6 +24,10 @@
 - [markdown] a table inside a list item ends a cell span at `|`, so it does not color the next rows of the item
 - [markdown] a block quote parses inline emphasis, strong text, code, links and pipes
 - [markdown] a raw `|` in a table cell splits a link, including inside the destination; an escaped `\|` stays in the link
+- [markdown] `#Title` without a space is not an ATX heading, and a closing `#` needs a space before it
+- [markdown] `{#anchor}` in a heading is an anchor; the spaces around it are not heading marks
+- [markdown] a block quote inside a list item parses inline emphasis, strong text, code and links
+- [markdown] a delimiter row inside a block quote starts a table, so a cell span ends at `|`
 - [markdown] emphasis, strong text, links and code opened in a table cell no longer color the following rows
 - [hrd] returned hrd `Black from Alex Yaroslavsky`
 

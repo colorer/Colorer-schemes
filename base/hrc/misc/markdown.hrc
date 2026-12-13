@@ -134,7 +134,8 @@ Contributors:
 <entity name="FenceMark" value="(?{FenceMark}(?:`{3,}|\~{3,}))"/>
 <entity name="FenceOpen" value="(?{start}^[ \t]*%FenceMark;)\s*[\{]?\s*"/>
 <entity name="FenceClose" value="(?{end}^[ \t]*(?{FenceMark}\y{FenceMark}))\s*$"/>
-<entity name="Head" value="#{1,6}"/>
+<!-- 1-6 hashes, then a space or the end of the line. #Title is not a heading. -->
+<entity name="Head" value="#{1,6}(?: |$)"/>
 <entity name="ID" value="[a-zA-Z][a-zA-Z0-9_\-:.]*"/>
 <entity name="List1" value="(?:[*+\-]|\d+\.)\s+\S"/>
 <entity name="List2" value="(?:[*+\-:]|\d+\.)\s+\S"/>
@@ -151,7 +152,7 @@ Contributors:
 
 <entity name="Top" value="^(?:\s*$|%Rule;|%Head;|%Ref;|%Abbr;)"/>
 <entity name="Blank" value="^\s*$"/>
-<entity name="LEnd" value="^(?:%Top;|\s*%List2;|{,3}%Fence;|%i3;%Quote;)?="/>
+<entity name="LEnd" value="^(?:%Top;|\s*%List2;|{,3}%Fence;|%i3;%Quote;|%s4;%Quote;|%s8;%Quote;|%s12;%Quote;)?="/>
 <entity name="PEnd" value="^(?:%Top;|%DelimRow;| {,3}:\s+\S|{,3}%Fence;|%i3;%Quote;)?="/>
 
 <scheme name="Escape">
@@ -478,6 +479,21 @@ Contributors:
   start="/^( {,3}[^|]*\|)?=/" end="/$/"/>
 </scheme>
 
+<!-- A quote line that is a delimiter starts the table. Later quote lines
+     with a pipe stay in it. The quote line above the delimiter is already colored. -->
+<scheme name="QuoteTable">
+  <regexp match="/^[ \t]*(?{QuoteMark}&gt;)(?{TableRule}[ \t]*(?:\|?\s*:?-+:?\s*){2,}\|?\s*)$/"/>
+  <!-- Zero-width, and only a quote line that has a pipe. A line without a
+       pipe must not match here: a child match past the block end extends the block. -->
+  <block scheme="QuoteTableRow"
+  start="/^( {,3}[^|]*\|)?=/" end="/$/"/>
+</scheme>
+
+<scheme name="QuoteTableRow">
+  <regexp match="/^[ \t]*(?{QuoteMark}&gt;)[ \t]*/"/>
+  <inherit scheme="TableRow"/>
+</scheme>
+
 <scheme name="Text">
   <!-- List item text never returns to the markdown scheme, so a delimiter
        row here opens the table. A paragraph already ends on that row. -->
@@ -514,7 +530,8 @@ Contributors:
 </scheme>
 
 <scheme name="Head">
-  <regexp match="/(?{HeadMark}#*\s*)?(?{Anchor}\{#%ID;\})(?{HeadMark}\s*#*\s*)$/"/>
+  <!-- {#id} is an anchor. Surrounding spaces and hashes are not heading marks. -->
+  <regexp match="/(?{Anchor}\{#%ID;\})/"/>
 
   <inherit scheme="EmSpan">
     <virtual scheme="Wrap" subst-scheme="Template"/>
@@ -526,8 +543,10 @@ Contributors:
 
 <scheme name="Item3">
   <inherit scheme="HtmlBlock"/>
-  <block scheme="Template" region="QuoteText"
-  start="/(?{start}%s12;%QuoteMark;)/" end="/(?{end})\M(?:%Top;|^\s+%List1;|%x4;{,3}%Fence;|%i11;%Quote;)/"/>
+  <block scheme="QuoteTable"
+  start="/(%s12;%Quote; ?%DelimRow;)?=/" end="/^( {,3}[^|]*\|)?!/"/>
+  <block scheme="Quote" region="QuoteText"
+  start="/(?{start}%s12;%QuoteMark;)/" end="/(?{end})\M(?:%Top;|^\s+%List1;|%x4;{,3}%Fence;|%i11;%Quote;|%s12;%Quote;)/"/>
 
   <inherit scheme="fenced"/>
 
@@ -554,8 +573,10 @@ Contributors:
 
 <scheme name="Item2">
   <inherit scheme="HtmlBlock"/>
-  <block scheme="Template" region="QuoteText"
-  start="/(?{start}%s8;%QuoteMark;)/" end="/(?{end})\M(?:%Top;|^\s+%List1;|%x4;{,2}%Fence;|%i7;%Quote;)/"/>
+  <block scheme="QuoteTable"
+  start="/(%s8;%Quote; ?%DelimRow;)?=/" end="/^( {,3}[^|]*\|)?!/"/>
+  <block scheme="Quote" region="QuoteText"
+  start="/(?{start}%s8;%QuoteMark;)/" end="/(?{end})\M(?:%Top;|^\s+%List1;|%x4;{,2}%Fence;|%i7;%Quote;|%s8;%Quote;)/"/>
 
   <inherit scheme="fenced"/>
 
@@ -582,8 +603,10 @@ Contributors:
 
 <scheme name="Item">
   <inherit scheme="HtmlBlock"/>
-  <block scheme="Template" region="QuoteText"
-  start="/(?{start}%s4;%QuoteMark;)/" end="/(?{end})\M(?:%Top;|^\s+%List1;|%x4;%Fence;|%i3;%Quote;)/"/>
+  <block scheme="QuoteTable"
+  start="/(%s4;%Quote; ?%DelimRow;)?=/" end="/^( {,3}[^|]*\|)?!/"/>
+  <block scheme="Quote" region="QuoteText"
+  start="/(?{start}%s4;%QuoteMark;)/" end="/(?{end})\M(?:%Top;|^\s+%List1;|%x4;%Fence;|%i3;%Quote;|%s4;%Quote;)/"/>
 
   <inherit scheme="fenced"/>
 
@@ -616,20 +639,22 @@ Contributors:
 
   <regexp match="/^(?{Rule}%Rule;)/"/>
 
-  <!-- Closing hashes take the opening level. #{n}#?! so seven hashes are not a heading. -->
+  <!-- ATX: a space or the end of the line after 1-6 hashes. #Title is not a heading.
+       Closing hashes need a space before them and use the opening level.
+       #?! so seven hashes are not a heading. -->
   <block scheme="Head" region="Head6Text"
-  start="/^(?{Head6Mark}#{6})#?!/" end="/(?{Head6Mark}#+\s*)?$/"/>
+  start="/^(?{Head6Mark}#{6})#?!(?: |$)?=/" end="/( ?#1(?{Head6Mark}#+\s*))?$/"/>
   <block scheme="Head" region="Head5Text"
-  start="/^(?{Head5Mark}#{5})#?!/" end="/(?{Head5Mark}#+\s*)?$/"/>
+  start="/^(?{Head5Mark}#{5})#?!(?: |$)?=/" end="/( ?#1(?{Head5Mark}#+\s*))?$/"/>
   <block scheme="Head" region="Head4Text"
-  start="/^(?{Head4Mark}#{4})#?!/" end="/(?{Head4Mark}#+\s*)?$/"/>
+  start="/^(?{Head4Mark}#{4})#?!(?: |$)?=/" end="/( ?#1(?{Head4Mark}#+\s*))?$/"/>
 
   <block scheme="Head" region="Head3Text"
-  start="/^(?{Head3Mark}#{3})#?!(?{def:Outlined}.*)?=/" end="/(?{Head3Mark}#+\s*)?$/"/>
+  start="/^(?{Head3Mark}#{3})#?!(?: |$)?=(?{def:Outlined}.*)?=/" end="/( ?#1(?{Head3Mark}#+\s*))?$/"/>
   <block scheme="Head" region="Head2Text"
-  start="/^(?{Head2Mark}#{2})#?!(?{def:Outlined}.*)?=/" end="/(?{Head2Mark}#+\s*)?$/"/>
+  start="/^(?{Head2Mark}#{2})#?!(?: |$)?=(?{def:Outlined}.*)?=/" end="/( ?#1(?{Head2Mark}#+\s*))?$/"/>
   <block scheme="Head" region="Head1Text"
-  start="/^(?{Head1Mark}#)#?!(?{def:Outlined}.*)?=/" end="/(?{Head1Mark}#+\s*)?$/"/>
+  start="/^(?{Head1Mark}#)#?!(?: |$)?=(?{def:Outlined}.*)?=/" end="/( ?#1(?{Head1Mark}#+\s*))?$/"/>
 
   <block scheme="Template" region="Code"
   start="/(?{start}^ {4,}|\t+)\S.*/" end="/(?{end})\M%i3;\S/"/>
@@ -643,6 +668,9 @@ Contributors:
   start="/^(?{def:Outlined}(?{Reference}%Ref;))/" end="/$/"/>
 
   <regexp match="/^(?{Abbreviation}%Abbr;.*)/"/>
+
+  <block scheme="QuoteTable"
+  start="/(%i3;%Quote; ?%DelimRow;)?=/" end="/^( {,3}[^|]*\|)?!/"/>
 
   <block scheme="Quote" region="QuoteText"
   start="/(?{start}%i3;%QuoteMark;)/" end="/(?{end})%LEnd;/"/>
