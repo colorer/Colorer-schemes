@@ -343,22 +343,47 @@ Contributors:
   <inherit scheme="Base"/>
 </scheme>
 
-<scheme name="StrongSpan">
-  <block scheme="EmSpan" region="StrongText"
-  start="/(?{start}(?{StrongMark}\*{2,3}))[^\s*]?=/" end="/[^\s*]?#1(?{end}(?{StrongMark}\y{start}))|%LEnd;/"/>
+<!-- Third * or _ of *** / ___ is emphasis. ~ is this scheme's start, the strong content. -->
+<scheme name="StarStrongInner">
+  <block scheme="Base" region="EmText"
+  start="/~(?{EmMark}\*)/" end="/(?{EmMark}\*)(\*\*)?=/"/>
+  <inherit scheme="EmSpan"/>
+</scheme>
 
-  <block scheme="EmSpan" region="StrongText"
-  start="/(?:^|\s?#1)(?{start}(?{StrongMark}_{2,3}))[^\s_]?=/" end="/[^\s_]?#1(?{end}(?{StrongMark}\y{start}))(?:$|\W?=)|%LEnd;/"/>
+<scheme name="UlStrongInner">
+  <block scheme="Base" region="EmText"
+  start="/~(?{EmMark}_)/" end="/(?{EmMark}_)(_{2})?=/" />
+  <inherit scheme="EmSpan"/>
+</scheme>
+
+<scheme name="StrongSpan">
+  <block scheme="StarStrongInner" region="StrongText"
+  start="/(?{start}(?{StrongMark}\*{2}))[^\s]?=/" end="/(?{end}(?{StrongMark}\*\*))|%LEnd;/"/>
+
+  <block scheme="UlStrongInner" region="StrongText"
+  start="/(?:^|\s?#1)(?{start}(?{StrongMark}_{2}))[^\s]?=/" end="/(?{end}(?{StrongMark}__))(?:$|\W?=)|%LEnd;/"/>
 
   <inherit scheme="Base"/>
 </scheme>
 
-<scheme name="PStrongSpan">
-  <block scheme="PEmSpan" region="StrongText"
-  start="/(?{start}(?{StrongMark}\*{2,3}))[^\s*]?=/" end="/[^\s*]?#1(?{end}(?{StrongMark}\y{start}))|%PEnd;/"/>
+<scheme name="PStarStrongInner">
+  <block scheme="Base" region="EmText"
+  start="/~(?{EmMark}\*)/" end="/(?{EmMark}\*)(\*\*)?=/"/>
+  <inherit scheme="PEmSpan"/>
+</scheme>
 
-  <block scheme="PEmSpan" region="StrongText"
-  start="/(?:^|\s?#1)(?{start}(?{StrongMark}_{2,3}))[^\s_]?=/" end="/[^\s_]?#1(?{end}(?{StrongMark}\y{start}))(?:$|\W?=)|%PEnd;/"/>
+<scheme name="PUlStrongInner">
+  <block scheme="Base" region="EmText"
+  start="/~(?{EmMark}_)/" end="/(?{EmMark}_)(_{2})?=/" />
+  <inherit scheme="PEmSpan"/>
+</scheme>
+
+<scheme name="PStrongSpan">
+  <block scheme="PStarStrongInner" region="StrongText"
+  start="/(?{start}(?{StrongMark}\*{2}))[^\s]?=/" end="/(?{end}(?{StrongMark}\*\*))|%PEnd;/"/>
+
+  <block scheme="PUlStrongInner" region="StrongText"
+  start="/(?:^|\s?#1)(?{start}(?{StrongMark}_{2}))[^\s]?=/" end="/(?{end}(?{StrongMark}__))(?:$|\W?=)|%PEnd;/"/>
 
   <inherit scheme="Base"/>
 </scheme>
@@ -411,12 +436,24 @@ Contributors:
   <inherit scheme="CellBase"/>
 </scheme>
 
-<scheme name="CellStrongSpan">
-  <block scheme="CellEmSpan" region="StrongText"
-  start="/(?{start}(?{StrongMark}\*{2,3}))[^\s*]?=/" end="/[^\s*]?#1(?{end}(?{StrongMark}\y{start}))|%CellEnd;/"/>
+<scheme name="CStarStrongInner">
+  <block scheme="CellBase" region="EmText"
+  start="/~(?{EmMark}\*)/" end="/(?{EmMark}\*)(\*\*)?=/"/>
+  <inherit scheme="CellEmSpan"/>
+</scheme>
 
-  <block scheme="CellEmSpan" region="StrongText"
-  start="/(?:^|\s?#1)(?{start}(?{StrongMark}_{2,3}))[^\s_]?=/" end="/[^\s_]?#1(?{end}(?{StrongMark}\y{start}))(?:$|\W?=)|%CellEnd;/"/>
+<scheme name="CUlStrongInner">
+  <block scheme="CellBase" region="EmText"
+  start="/~(?{EmMark}_)/" end="/(?{EmMark}_)(_{2})?=/" />
+  <inherit scheme="CellEmSpan"/>
+</scheme>
+
+<scheme name="CellStrongSpan">
+  <block scheme="CStarStrongInner" region="StrongText"
+  start="/(?{start}(?{StrongMark}\*{2}))[^\s]?=/" end="/(?{end}(?{StrongMark}\*\*))|%CellEnd;/"/>
+
+  <block scheme="CUlStrongInner" region="StrongText"
+  start="/(?:^|\s?#1)(?{start}(?{StrongMark}_{2}))[^\s]?=/" end="/(?{end}(?{StrongMark}__))(?:$|\W?=)|%CellEnd;/"/>
 
   <inherit scheme="CellBase"/>
 </scheme>

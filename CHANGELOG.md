@@ -19,6 +19,7 @@
 - [markdown] closing `#` of a heading uses the opening level (`Head1Mark`..`Head6Mark`)
 - [markdown] `[ ]` / `[x]` is a task marker only at the start of a list item
 - [markdown] seven or more leading `#` are not an ATX heading
+- [markdown] `***both***` and `___both___` keep an inner emphasis mark
 - [markdown] emphasis, strong text, links and code opened in a table cell no longer color the following rows
 - [hrd] returned hrd `Black from Alex Yaroslavsky`
 
