@@ -70,8 +70,6 @@ Contributors:
 <region name="ListText"      parent="def:Number"         description="List item text (* Text, + Text, - Text)."/>
 <region name="QuoteText"     parent="def:Prefix"         description="Blockquote text (> Text, >> Text, ...)."/>
 <region name="StrongText"    parent="def:StringEdge"     description="Strong text (**Text**, __Text__)."/>
-<region name="StrongMark"    parent="StrongText"         description="** or __ around strong text"/>
-<region name="EmMark"        parent="EmText"             description="* or _ around emphasized text"/>
 <region name="Text"          parent="def:Text"           description="Basic text or some unknown items."/>
 <region name="Wrap"          parent="def:LabelStrong"    description="Paragraph wraps (2+ end spaces)."/>
 
@@ -94,6 +92,8 @@ Contributors:
 <region name="TableRule"     parent="Rule"               description="|---|:---:| delimiter row of a table"/>
 
 <region name="BlindMark"     parent="def:Tag"            description="Markup and information not visible in HTML."/>
+<region name="StrongMark"    parent="BlindMark"          description="** or __ around strong text"/>
+<region name="EmMark"        parent="BlindMark"          description="* or _ around emphasized text"/>
 <region name="Abbreviation"  parent="BlindMark"          description="*[Abbreviation]: Text"/>
 <region name="FenceMark"     parent="BlindMark"          description="~~~"/>
 <region name="FenceLang"     parent="BlindMark"          description="Language tag after a fence"/>
