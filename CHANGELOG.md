@@ -13,6 +13,7 @@
 - [markdown] regions for color styles: heading levels (Head1Text..Head6Text, Head1Mark..Head6Mark), StrongMark/EmMark, TaskOpen/TaskDone, TableHead/TablePipe/TableRule; children of the regions used before, so existing styles look the same
 
 ### Changed
+- [markdown] `**` / `__` and `*` / `_` around strong and emphasized text (`StrongMark`, `EmMark`) are `BlindMark` (`def:Tag`), like `#` and the fence marks, so every bundled style shows them dimmer than the marked text
 
 ### Fixed
 - [markdown] a fence indented 2 or 3 spaces under a list item (`- `, `1. `) keeps its language tag, and the next item, paragraph, or heading is markdown again; the same for the 6-7 and 10-11 space gaps
