@@ -28,6 +28,8 @@ Inline HTML
 * Inline HTML tags are highlighted as tags only and do not disable markdown parsing inside.
 * An inline open tag counts only when the rest of the line is a complete tag
   ending in >. 1<<ch stays plain text. A tag split across lines is not a tag.
+* An attribute without a value ends at whitespace, / or >. <what to change>
+  and <input disabled> do not color the rest of the file as an error.
 
 Inline JavaScript
 
@@ -204,14 +206,22 @@ Contributors:
   />
 </scheme>
 
+<!-- xml:Attribute waits for a quote, so a valueless name never ends. These stay on one line. -->
+<scheme name="HtmlAttrs">
+  <regexp match="/\s+(?{xml:Attribute.name}[A-Za-z_:][A-Za-z0-9_.:\-]*)\s*(?{xml:Attribute.eq}=)\s*(?{xml:AttValue.start}&quot;)(?{xml:AttValue}[^&quot;]*)(?{xml:AttValue.end}&quot;)/"/>
+  <regexp match="/\s+(?{xml:Attribute.name}[A-Za-z_:][A-Za-z0-9_.:\-]*)\s*(?{xml:Attribute.eq}=)\s*(?{xml:AttValue.start}&apos;)(?{xml:AttValue}[^&apos;]*)(?{xml:AttValue.end}&apos;)/"/>
+  <regexp match="/\s+(?{xml:Attribute.name}[A-Za-z_:][A-Za-z0-9_.:\-]*)\s*(?{xml:Attribute.eq}=)\s*(?{xml:AttValue}[^ \t&quot;&apos;=&lt;&gt;`]+)/"/>
+  <regexp match="/\s+(?{xml:Attribute.name}[A-Za-z_:][A-Za-z0-9_.:\-]*)(\s*=)?!([\s\/&gt;])?=/"/>
+</scheme>
+
 <scheme name="Html">
   <regexp match="/(?{LinkMark}&lt;)(?{LinkText}%URI;|%Email;)(?{LinkMark}&gt;)/"/>
 
   <block scheme="def:Comment" region="def:Comment"
     start="/(?{start}&lt;!--)/" end="/(?{end}--&gt;)/"
   />
-  <!-- No complete tail on this line: do not enter xml. $ keeps a match from crossing lines. -->
-  <block scheme="xml:Attribute"
+  <!-- No complete tail on this line: do not enter the tag. $ keeps a match from crossing lines. -->
+  <block scheme="HtmlAttrs"
     start="/(?{start}(?{xml:element.start.lt}&lt;)(?{xml:element.start.name}%ID;)\b)(%HtmlTail;)?=/"
     end="/(?{end}(?{xml:element.start.gt}\/?&gt;))|$/"
   />

@@ -15,6 +15,20 @@ class="x"> next
 
 <a href="https://example.com" title='t'>link</a>
 
+Plain tag without attributes <topic> is fine.
+
+Text with a placeholder <what to change> in a paragraph.
+
+## Heading
+
+Some **bold** text and `code`.
+
+Use <input disabled> and <details open> here.
+
+## After flags
+
+<span class = "x">spaced</span>
+
 <div class="box">
 block
 </div>
