@@ -14,6 +14,8 @@ markdown.hrc by Roman Kuzmin (nightroman), 2026-01-30
   (python, javascript, typescript, jsx, json, yaml, html, xml, css, sql,
   bash/sh, java, csharp, c, c++, go, rust, php, ruby, kotlin, lua,
   toml, diff). Use markdown2 for other languages.
+* A backtick fence's info string may not contain a backtick. ```code```
+  stays a code span. A tilde fence may contain backticks in its info.
 * Opened spans are always colored.
 * Blockquotes are partially parsed.
 * List levels 4: only items are parsed.
@@ -130,9 +132,10 @@ Contributors:
 
 <entity name="Abbr" value=" {,3}\*\[[^\]]+\]:"/>
 <entity name="Email" value="[^@&gt;]+@[^.&gt;]+\.[^&gt;]+"/>
-<entity name="Fence" value="(?:`{3,}|\~{3,})"/>
+<!-- Backtick info may not contain a backtick. Tilde info may. $ keeps this a whole line. -->
+<entity name="Fence" value="(?:`{3,}[^`]*$|\~{3,}.*$)"/>
 <entity name="FenceMark" value="(?{FenceMark}(?:`{3,}|\~{3,}))"/>
-<entity name="FenceOpen" value="(?{start}^[ \t]*%FenceMark;)\s*[\{]?\s*"/>
+<entity name="FenceOpen" value="(^[ \t]*%Fence;)?=(?{start}^[ \t]*%FenceMark;)\s*[\{]?\s*"/>
 <entity name="FenceClose" value="(?{end}^[ \t]*(?{FenceMark}\y{FenceMark}))\s*$"/>
 <!-- 1-6 hashes, then a space or the end of the line. #Title is not a heading. -->
 <entity name="Head" value="#{1,6}(?: |$)"/>
@@ -160,12 +163,12 @@ Contributors:
 </scheme>
 <scheme name="CodeSpan">
   <block scheme="Template" region="Code"
-  start="/(^[ \t]*`{3,})?!(?{start}`+)/" end="/(?{end}\y{start})|%LEnd;/"/>
+  start="/(^[ \t]*`{3,}[^`]*$)?!(?{start}`+)/" end="/(?{end}\y{start})|%LEnd;/"/>
 </scheme>
 
 <scheme name="PCodeSpan">
   <block scheme="Template" region="Code"
-  start="/(^[ \t]*`{3,})?!(?{start}`+)/" end="/(?{end}\y{start})|%PEnd;/"/>
+  start="/(^[ \t]*`{3,}[^`]*$)?!(?{start}`+)/" end="/(?{end}\y{start})|%PEnd;/"/>
 </scheme>
 
 <scheme name="Link">
@@ -313,7 +316,7 @@ Contributors:
 <scheme name="fenced">
   <inherit scheme="fencedLang"/>
   <block scheme="Template" region="Code"
-  start="/(?{start}^[ \t]*%FenceMark;).*$/" end="/(?{end}^[ \t]*(?{FenceMark}\y{FenceMark}))\s*$/"/>
+  start="/(?{start}^[ \t]*(?:(?{FenceMark}`{3,})[^`]*|(?{FenceMark}\~{3,}).*))$/" end="/(?{end}^[ \t]*(?{FenceMark}\y{FenceMark}))\s*$/"/>
 </scheme>
 
 <scheme name="Base">
@@ -551,7 +554,7 @@ Contributors:
   <inherit scheme="fenced"/>
 
   <block scheme="Template" region="Code"
-  start="/(?{start}%x12;%FenceMark;)/" end="/(?{end}%x12;(?{FenceMark}\y{FenceMark})\s*$)/"/>
+  start="/(?{start}%x12;(?:(?{FenceMark}`{3,})([^`]*)?=|(?{FenceMark}\~{3,})))/" end="/(?{end}%x12;(?{FenceMark}\y{FenceMark})\s*$)/"/>
 
   <block scheme="Template" region="Code"
   start="/(?{start}^ {16,}|\t{4,})/" end="/(?{end})\M%i15;\S/"/>
@@ -582,7 +585,7 @@ Contributors:
   <inherit scheme="fenced"/>
 
   <block scheme="Template" region="Code"
-  start="/(?{start}%x8;%FenceMark;)/" end="/(?{end}%x8;(?{FenceMark}\y{FenceMark})\s*$)/"/>
+  start="/(?{start}%x8;(?:(?{FenceMark}`{3,})([^`]*)?=|(?{FenceMark}\~{3,})))/" end="/(?{end}%x8;(?{FenceMark}\y{FenceMark})\s*$)/"/>
 
   <block scheme="Template" region="Code"
   start="/(?{start}^ {12,}|\t{3,})/" end="/(?{end})\M%i11;\S/"/>
@@ -613,7 +616,7 @@ Contributors:
   <inherit scheme="fenced"/>
 
   <block scheme="Template" region="Code"
-  start="/(?{start}%x4;%FenceMark;)/" end="/(?{end}%x4;(?{FenceMark}\y{FenceMark})\s*$)/"/>
+  start="/(?{start}%x4;(?:(?{FenceMark}`{3,})([^`]*)?=|(?{FenceMark}\~{3,})))/" end="/(?{end}%x4;(?{FenceMark}\y{FenceMark})\s*$)/"/>
 
   <block scheme="Template" region="Code"
   start="/(?{start}^ {8,}|\t{2,})/" end="/(?{end})\M%i7;\S/"/>
@@ -665,7 +668,7 @@ Contributors:
   <inherit scheme="fenced"/>
 
   <block scheme="Template" region="Code"
-  start="/(?{start}^[ \t]*%FenceMark;).*$/" end="/(?{end}^[ \t]*(?{FenceMark}\y{FenceMark}))\s*$/"/>
+  start="/(?{start}^[ \t]*(?:(?{FenceMark}`{3,})[^`]*|(?{FenceMark}\~{3,}).*))$/" end="/(?{end}^[ \t]*(?{FenceMark}\y{FenceMark}))\s*$/"/>
 
   <block scheme="ReferenceDef" region="def:Outlined"
   start="/^(?{def:Outlined}(?{Reference}%Ref;))/" end="/$/"/>
