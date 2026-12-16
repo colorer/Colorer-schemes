@@ -8,7 +8,7 @@ on:
  
 jobs:
   build-schemes:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout source
@@ -19,10 +19,10 @@ jobs:
 
       - name: Install colorer
         run: |
-          sudo apt-get -y install libicu74 libxml2 zlib1g libminizip1t64
-          wget https://github.com/colorer/Colorer-library/releases/download/v1.6.0/colorer.x64.v1.6.0.tar.gz
+          sudo apt-get -y install libicu-dev libxml2-dev zlib1g-dev libminizip-dev
+          wget https://github.com/colorer/Colorer-library/releases/download/v1.7.0/colorer.x64.v1.7.0.tar.gz
           mkdir bin
-          tar -xf colorer.x64.v1.6.0.tar.gz -C ./bin
+          tar -xf colorer.x64.v1.7.0.tar.gz -C ./bin
 
       - name: Test load all schemes
         run: ./build.sh test.load

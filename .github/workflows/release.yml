@@ -7,7 +7,7 @@ on:
 
 jobs:
   build-schemes:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'master' }}
 
     steps:

@@ -42,7 +42,7 @@ Author from git only: `git config user.name` / `git config user.email` (current 
 
 ## Tests
 
-Always `./build.sh base` before colorer / load / parse (or use `validate.py`, which builds itself).
+Always `./build.sh base` before colorer / load / parse (or use `validate.py`, which builds itself). `./build.sh test.parse` needs colorer **1.7.0 or newer**.
 
 | Layer | Command | What it checks |
 |-------|---------|----------------|

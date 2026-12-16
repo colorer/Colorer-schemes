@@ -92,7 +92,7 @@ This is the standard workflow for fixing highlighting or adding keywords.
     ```sh
     ./build.sh base
     ```
-3.  **Run Tests:** Make sure the `colorer` command-line utility is available in the `bin/` directory and run the regression tests.
+3.  **Run Tests:** Make sure the `colorer` command-line utility is available in the `bin/` directory and run the regression tests. `./build.sh test.parse` needs colorer **1.7.0 or newer**.
     ```sh
     ./build.sh test.parse
     ```
