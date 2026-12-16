@@ -16,6 +16,8 @@ markdown.hrc by Roman Kuzmin (nightroman), 2026-01-30
   toml, diff). Use markdown2 for other languages.
 * A backtick fence's info string may not contain a backtick. ```code```
   stays a code span. A tilde fence may contain backticks in its info.
+* A closing fence ends the language scheme even if a string, comment,
+  or heredoc inside the fence is still open.
 * Opened spans are always colored.
 * Blockquotes are partially parsed.
 * List levels 4: only items are parsed.
@@ -281,51 +283,51 @@ Contributors:
 <scheme name="fencedLang">
   <!-- more specific tags before shorter aliases (c++ before c, csharp before c, tsx before ts) -->
   <block start="/%FenceOpen;(?{FenceLang}(?:javascript|js|node|mjs|cjs))(\w)?!.*$/i" end="/%FenceClose;/"
-         scheme="jScript:jScript" content-priority="low"/>
+         scheme="jScript:jScript" content-priority="low" close-nested="yes"/>
   <block start="/%FenceOpen;(?{FenceLang}(?:typescript|mts|cts|ts))(\w)?!.*$/i" end="/%FenceClose;/"
-         scheme="typescript:typescript" content-priority="low"/>
+         scheme="typescript:typescript" content-priority="low" close-nested="yes"/>
   <block start="/%FenceOpen;(?{FenceLang}(?:tsx|jsx))(\w)?!.*$/i" end="/%FenceClose;/"
-         scheme="jsx:jsx" content-priority="low"/>
+         scheme="jsx:jsx" content-priority="low" close-nested="yes"/>
   <block start="/%FenceOpen;(?{FenceLang}(?:python|py))(\w)?!.*$/i" end="/%FenceClose;/"
-         scheme="python:python" content-priority="low"/>
+         scheme="python:python" content-priority="low" close-nested="yes"/>
   <block start="/%FenceOpen;(?{FenceLang}(?:jsonc|json))(\w)?!.*$/i" end="/%FenceClose;/"
-         scheme="json:json" content-priority="low"/>
+         scheme="json:json" content-priority="low" close-nested="yes"/>
   <block start="/%FenceOpen;(?{FenceLang}(?:yaml|yml))(\w)?!.*$/i" end="/%FenceClose;/"
-         scheme="yaml:yaml" content-priority="low"/>
+         scheme="yaml:yaml" content-priority="low" close-nested="yes"/>
   <block start="/%FenceOpen;(?{FenceLang}(?:html|htm))(\w)?!.*$/i" end="/%FenceClose;/"
-         scheme="html:html" content-priority="low"/>
+         scheme="html:html" content-priority="low" close-nested="yes"/>
   <block start="/%FenceOpen;(?{FenceLang}xml)(\w)?!.*$/i" end="/%FenceClose;/"
-         scheme="xml:xml" content-priority="low"/>
+         scheme="xml:xml" content-priority="low" close-nested="yes"/>
   <block start="/%FenceOpen;(?{FenceLang}css)(\w)?!.*$/i" end="/%FenceClose;/"
-         scheme="css:css" content-priority="low"/>
+         scheme="css:css" content-priority="low" close-nested="yes"/>
   <block start="/%FenceOpen;(?{FenceLang}sql)(\w)?!.*$/i" end="/%FenceClose;/"
-         scheme="sql:sql" content-priority="low"/>
+         scheme="sql:sql" content-priority="low" close-nested="yes"/>
   <block start="/%FenceOpen;(?{FenceLang}(?:bash|shell|zsh|ksh|console|sh))(\w)?!.*$/i" end="/%FenceClose;/"
-         scheme="shell:shell" content-priority="low"/>
+         scheme="shell:shell" content-priority="low" close-nested="yes"/>
   <block start="/%FenceOpen;(?{FenceLang}java)(\w)?!.*$/i" end="/%FenceClose;/"
-         scheme="java:java" content-priority="low"/>
+         scheme="java:java" content-priority="low" close-nested="yes"/>
   <block start="/%FenceOpen;(?{FenceLang}(?:csharp|c\#|cs))(\w)?!.*$/i" end="/%FenceClose;/"
-         scheme="csharp:csharp" content-priority="low"/>
+         scheme="csharp:csharp" content-priority="low" close-nested="yes"/>
   <block start="/%FenceOpen;(?{FenceLang}(?:c\+\+|cpp|cxx))(\w)?!.*$/i" end="/%FenceClose;/"
-         scheme="cpp:cpp" content-priority="low"/>
+         scheme="cpp:cpp" content-priority="low" close-nested="yes"/>
   <block start="/%FenceOpen;(?{FenceLang}c)(\w)?!.*$/i" end="/%FenceClose;/"
-         scheme="c:c" content-priority="low"/>
+         scheme="c:c" content-priority="low" close-nested="yes" />
   <block start="/%FenceOpen;(?{FenceLang}(?:golang|go))(\w)?!.*$/i" end="/%FenceClose;/"
-         scheme="go:go" content-priority="low"/>
+         scheme="go:go" content-priority="low" close-nested="yes"/>
   <block start="/%FenceOpen;(?{FenceLang}(?:rust|rs))(\w)?!.*$/i" end="/%FenceClose;/"
-         scheme="rust:rust" content-priority="low"/>
+         scheme="rust:rust" content-priority="low" close-nested="yes"/>
   <block start="/%FenceOpen;(?{FenceLang}php)(\w)?!.*$/i" end="/%FenceClose;/"
-         scheme="php:phpScript" content-priority="low"/>
+         scheme="php:phpScript" content-priority="low" close-nested="yes"/>
   <block start="/%FenceOpen;(?{FenceLang}(?:ruby|rb))(\w)?!.*$/i" end="/%FenceClose;/"
-         scheme="ruby:ruby" content-priority="low"/>
+         scheme="ruby:ruby" content-priority="low" close-nested="yes"/>
   <block start="/%FenceOpen;(?{FenceLang}(?:kotlin|kts|kt))(\w)?!.*$/i" end="/%FenceClose;/"
-         scheme="kotlin:kotlin" content-priority="low"/>
+         scheme="kotlin:kotlin" content-priority="low" close-nested="yes"/>
   <block start="/%FenceOpen;(?{FenceLang}lua)(\w)?!.*$/i" end="/%FenceClose;/"
-         scheme="lua:lua" content-priority="low"/>
+         scheme="lua:lua" content-priority="low" close-nested="yes"/>
   <block start="/%FenceOpen;(?{FenceLang}toml)(\w)?!.*$/i" end="/%FenceClose;/"
-         scheme="toml:toml" content-priority="low"/>
+         scheme="toml:toml" content-priority="low" close-nested="yes"/>
   <block start="/%FenceOpen;(?{FenceLang}(?:diff|patch))(\w)?!.*$/i" end="/%FenceClose;/"
-         scheme="diff:diff" content-priority="low"/>
+         scheme="diff:diff" content-priority="low" close-nested="yes"/>
 </scheme>
 
 <scheme name="fenced">
