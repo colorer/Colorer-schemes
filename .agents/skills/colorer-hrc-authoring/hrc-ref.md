@@ -23,6 +23,7 @@ This reference describes HRC language, used in Colorer-take5 Library to define a
 3.2. Regular Expressions
 3.3. Block context switch
 3.4. Scheme boundaries and priority
+3.4.4. close-nested
 4\. Inter-scheme links
 
 4.1. Inheritance
@@ -563,6 +564,10 @@ Attribute: `inner-region`, default: `no`
 
 If set to "yes" then the region of referenced scheme does not include text matched by start/end attributes. I.e. all the block's regions are located outside of the scheme region. By default \("no" value\) scheme region wraps start/end tokens of the block and defines background for their own regions.
 
+Attribute: `close-nested`, default: `no`
+
+`yes` makes this block's `end` a hard boundary for its content and for every block still open inside it. `no` \(default; any other value is `no`\) keeps the inner-`end`-wins rule. See Section 3.4.4, “close-nested”.
+
 Content:
 
 Element: `start`, type: `blockInner`
@@ -591,7 +596,7 @@ Both regular expressions and block'ed scheme switches work in the same scheme co
 
 #### 3.4.1. priority
 
-Sometimes a conflict occurs between the rule that closes block \(i.e. _`<end>`_ tag of the `<block>` element\) and a matching rule inside this block. By default the rule inside block always wins. But sometimes rule that closes block should take precedence. For this purpose HRC defines **priority** attribute for `<regexp>` and `<block>` elements. Its default value is _"normal"_ , but if it is changed to _"low"_ then Colorer does not take into account this element when resolving conflicts upon exit from inner scheme. I.e. in case of conflict if inner element has lowered priority then _`<end>`_ tag of the outer `<block>` element is used. In case of nested `<block>` tag, _priority_ attribute affects only conflicts with its _`<start>`_ tag. _`<end>`_ tag of nested block will always take precedence over the similar _`<end>`_ tag of enclosing block.
+Sometimes a conflict occurs between the rule that closes block \(i.e. _`<end>`_ tag of the `<block>` element\) and a matching rule inside this block. By default the rule inside block always wins. But sometimes rule that closes block should take precedence. For this purpose HRC defines **priority** attribute for `<regexp>` and `<block>` elements. Its default value is _"normal"_ , but if it is changed to _"low"_ then Colorer does not take into account this element when resolving conflicts upon exit from inner scheme. I.e. in case of conflict if inner element has lowered priority then _`<end>`_ tag of the outer `<block>` element is used. In case of nested `<block>` tag, _priority_ attribute affects only conflicts with its _`<start>`_ tag. _`<end>`_ tag of nested block will always take precedence over the similar _`<end>`_ tag of enclosing block, unless that enclosing block has _close-nested="yes"_ \(Section 3.4.4\).
 
 For regular expressions with lowered priority EOL metacharacter _$_ in case of conflict matches the end of parent block area. This allows to use low _priority_ to highlight syntax errors.
 
@@ -599,7 +604,7 @@ For regular expressions with lowered priority EOL metacharacter _$_ in case of c
 
 Sometimes it is required to dynamically define priority of a child scheme within a block. With _priority_ attribute it is impossible to change element's priority depending on a context from where the element is called, because the element will always have the priority specified. Instead _content-priority_ attribute of a `<block>` element is used to change priority for all elements of referenced scheme.
 
-When changed into _low_ it causes all the elements of that scheme to change their priority to _low_ no matter what is the value of their particular _priority_ attribute.
+When changed into _low_ it causes all the elements of that scheme to change their priority to _low_ no matter what is the value of their particular _priority_ attribute. It does not close blocks that scheme has already opened; that is _close-nested_ \(Section 3.4.4\).
 
 #### 3.4.3. inner-region
 
@@ -608,6 +613,19 @@ When defining scheme context switch it is possible to set a default region for c
 Sometimes it is desirable to change this behaviour and handle _`<start>`_ and _`<end>`_ tokens \(and all the regions they may define\) outside of default region of the called scheme. This could be achieved by setting _inner-region_ attribute to _"yes"_ value. When set it tells parser to exclude start/end tokens from default region of called scheme by changing default region boundaries to begin at the end of _`<start>`_ token and finish just before _`<end>`_ token area.
 
 Inner region feature could be used to implement special wrapped areas and in general can affect special background color treatment.
+
+#### 3.4.4. close-nested
+
+`content-priority="low"` lowers only the **direct** content scheme. A block that scheme has already opened \(an unclosed string, a comment, a nested `<block>`\) still follows the inner-`end`-wins rule and can swallow the host delimiter and the rest of the file. A Markdown fence or `</script>` is that case.
+
+Attribute _close-nested="yes"_ on the host `<block>` makes its `end` a hard boundary for the direct content and for every block still open inside it:
+
+- Direct content cannot consume the closing match, even when _content-priority_ is omitted.
+- Inner blocks are force-closed at the match start. Their own `end` regions are not emitted.
+- Each `def:PairStart` such a block opened gets a zero-width `def:PairEnd` at that point, including when the pair's start and end use different group numbers, so the pair does not match the enclosing end.
+- The host block then closes normally and emits its own `end` regions.
+
+On the same column the outermost _close-nested_ end wins, and it wins over an inner block's `end`. An inner `end` that matches earlier still closes that inner block normally. Default is `no`. _content-priority="low"_ does not do this; pair the two attributes when the embedded scheme's own tokens should also yield to the delimiter. Authoring notes: [reference.md](reference.md#nested-blocks-close-nested).
 
 ## 4\. Inter-scheme links
 
@@ -1285,6 +1303,14 @@ This XML Schema was automatically generated from the original _hrc.xsd_ source, 
         <attribute name="priority" type="priority" default="normal"/>
         <attribute name="content-priority" type="priority" default="normal"/>
         <attribute name="inner-region" default="no">
+          <simpleType>
+            <restriction base="xs:string">
+              <enumeration value="yes"/>
+              <enumeration value="no"/>
+            </restriction>
+          </simpleType>
+        </attribute>
+        <attribute name="close-nested" default="no">
           <simpleType>
             <restriction base="xs:string">
               <enumeration value="yes"/>

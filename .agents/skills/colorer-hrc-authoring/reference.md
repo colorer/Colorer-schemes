@@ -63,6 +63,35 @@ First digit: `0` = start, `1` = end. Second digit: capture index (`0` = entire m
        region00="Symbol" region01="Keyword" region10="Symbol"/>
 ```
 
+## Nested blocks (`close-nested`)
+
+Default is `no` (any value other than `yes` is `no`). An inner match beats the enclosing block's `end`, unless that inner node is `priority="low"`. On a nested `<block>`, `priority` applies only to its **start**. An inner **end** always beats an outer **end**.
+
+`content-priority="low"` lowers every node of the **direct** content scheme, so the outer `end` wins against those nodes. It does not close blocks those nodes have already opened. An unclosed string or comment in an embedded language stays open through the host delimiter and the rest of the file.
+
+`close-nested="yes"` makes this block's `end` a hard boundary for its direct content and for every block still open inside it. Use it when a foreign scheme sits inside a delimiter that scheme does not know (a Markdown fence, `</script>`, a heredoc marker).
+
+When that `end` matches:
+
+- Direct content cannot consume the match, even if `content-priority` is omitted. Tokens stop before it.
+- Every block still open inside is force-closed at the match start. Those blocks do not emit their own `end` regions.
+- Each `def:PairStart` a force-closed block opened gets a zero-width `def:PairEnd` there, including when the pair's start and end use different group numbers. Bracket match does not pair the inner start with the host end.
+- This block then closes normally, and its `end` regions are emitted.
+
+On the same column the outermost `close-nested` end wins, including over an inner block's own `end`. An inner `end` that matches **earlier** still closes that inner block normally, and its end regions are painted.
+
+`content-priority="low"` is not a substitute. Pair them when the embedded scheme's own tokens should also yield to the delimiter: `content-priority` for the direct scheme, `close-nested` for blocks that scheme opens.
+
+```xml
+<block start="/^```python\s*$/"
+       end="/^```\s*$/"
+       scheme="python:python"
+       content-priority="low"
+       close-nested="yes"/>
+```
+
+An unclosed `"""` inside the fence stops at the closing fence. Without `close-nested` the python string scheme stays open and the fence is string content. Catalog example: `base/hrc/misc/markdown.hrc`, scheme `fencedLang`.
+
 ## Colorer CLI
 
 After `./build.sh base`:

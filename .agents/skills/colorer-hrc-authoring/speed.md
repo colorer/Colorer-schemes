@@ -2,7 +2,7 @@
 
 How to write schemes so `TextParser` does less `CRegExp::parse()`, and so each parse does less NFA work. Matcher internals: Colorer-library skill `colorer-hrc` (`core-parse.md`) if that repo is available (example sibling path `../Colorer-library`). Virtual inherit is **not** flattened at load.
 
-Do **not** change `priority="low"` — it decides inner match vs outer block `end`, not speed.
+Do **not** change `priority="low"` — it decides inner match vs outer block `end`, not speed. `close-nested="yes"` is a parse boundary, not a speed flag: that block's `end` force-closes nested blocks. See [reference.md](reference.md#nested-blocks-close-nested).
 
 ## What the engine already skips
 

@@ -1,6 +1,6 @@
 ---
 name: colorer-hrc-authoring
-description: Create and maintain Colorer HRC syntax files. Use when adding or editing HRC types, prototypes, regions, or debugging coloring in the colorer base catalog.
+description: Create and maintain Colorer HRC syntax files. Use when adding or editing HRC types, prototypes, regions, nested blocks (close-nested), or debugging coloring in the colorer base catalog.
 ---
 
 # Colorer HRC Authoring
@@ -61,6 +61,7 @@ Always `./build.sh base` before colorer / load / parse (or use `validate.py`, wh
 - Prefer parents: `def:Keyword`, `def:String`, `def:Number`, `def:Comment`, `def:Symbol`, `def:Error`, `def:PairStart`/`def:PairEnd`.
 - Catch-alls: `priority="low"`.
 - In `<block>`, `region00` = whole start match, `region01` = first capture — swap if a keyword is colored as a symbol.
+- Host delimiter around a foreign scheme (Markdown fence, `<script>…</script>`): `close-nested="yes"` on that `<block>`. `content-priority="low"` only lowers the direct scheme; an unclosed inner string or block still swallows the delimiter. See [reference.md](reference.md#nested-blocks-close-nested).
 - Type missing from `-lt` → prototype path, well-formed XML, and rebuild.
 - Autodetect: do not put `weight` on a unique `<filename>`; default 2 already beats `<firstline>` (default 1) and the catch-all `default` type (1). Raise `weight` only to beat a **named** competitor (another filename, or a firstline whose summed weight is ≥ 2 **and** listed earlier in `proto.hrc`). After `\.` do not write `R`/`r` (`\R` is invalid, `\r` is CR); use `/\.(rproj)$/i`.
 - Do not inherit scheme `A` that already `<virtual>`s `B→A` and then `<virtual>` `A→self` (or inherit `A` while also virtualising `B→self` on top of `A`’s `B→A`): Colorer loops and SIGSEGV. Share extra keywords in a small scheme (see `typescript:tsKeywords`) and inherit the base language once.
@@ -68,7 +69,7 @@ Always `./build.sh base` before colorer / load / parse (or use `validate.py`, wh
 ## Resources
 
 - [examples.md](examples.md) — copy-paste HRC + MIT footer, snippets
-- [reference.md](reference.md) — prototype weights, regions numbering, CLI, regexp tips
+- [reference.md](reference.md) — prototype weights, region numbering, nested blocks (`close-nested`), CLI, regexp tips
 - [speed.md](speed.md) — fewer `CRegExp::parse()` and less NFA: hard first char, `$` on short end-RE, required literals, no overlapping lazy tails; do not change `priority="low"`
 - [hrc-ref.md](hrc-ref.md) — full HRC / regexp reference
 - Colorer-library (optional; example sibling `../Colorer-library`) — engine skill `colorer-hrc`, `perftest` corpus `tests/performance/samples/`

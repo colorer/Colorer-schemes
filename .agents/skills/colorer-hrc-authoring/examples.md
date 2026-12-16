@@ -73,6 +73,18 @@ SOFTWARE.
 </scheme>
 ```
 
+## Embedded scheme stopped by a host delimiter
+
+`content-priority="low"` lets the fence beat tokens of `python` itself. `close-nested="yes"` also closes a string or block that `python` left open, so `"""` does not swallow the closing fence. See [reference.md](reference.md#nested-blocks-close-nested).
+
+```xml
+<block start="/^```python\s*$/"
+       end="/^```\s*$/"
+       scheme="python:python"
+       content-priority="low"
+       close-nested="yes"/>
+```
+
 ## Entity reuse
 
 ```xml
