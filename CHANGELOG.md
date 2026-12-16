@@ -16,6 +16,9 @@
 - [markdown] `**` / `__` and `*` / `_` around strong and emphasized text (`StrongMark`, `EmMark`) are `BlindMark` (`def:Tag`), like `#` and the fence marks, so every bundled style shows them dimmer than the marked text
 
 ### Fixed
+- [markdown] a backtick fence info string may not contain a backtick, so a code span on a list continuation is not a fence and the rest of the file stays markdown
+- [markdown] an inline HTML open tag must be complete on one line; `1<<ch` stays plain text instead of coloring the rest of the file as XML
+- [markdown] a valueless HTML attribute ends at the tag; `<what to change>` and `<input disabled>` do not color the rest of the file as an error
 - [markdown] a fence indented 2 or 3 spaces under a list item (`- `, `1. `) keeps its language tag, and the next item, paragraph, or heading is markdown again; the same for the 6-7 and 10-11 space gaps
 - [markdown] a leading `|---|---|` is a table delimiter, so the next `|` row is not a header
 - [markdown] closing `#` of a heading uses the opening level (`Head1Mark`..`Head6Mark`)
