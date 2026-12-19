@@ -16,6 +16,18 @@
 - [markdown] `**` / `__` and `*` / `_` around strong and emphasized text (`StrongMark`, `EmMark`) are `BlindMark` (`def:Tag`), like `#` and the fence marks, so every bundled style shows them dimmer than the marked text
 
 ### Fixed
+- [TeX] filenames, reference keys, and similar command arguments (`\includegraphics{...}`, `\ref{...}`) are excluded from spellcheck; prose arguments such as `\textbf{...}` stay enabled
+- [TeX] `TODO` and similar marks inside `lstlisting` stay excluded from spellcheck; `%` comments and `\begin{comment}` stay enabled
+- [TeX] nested braces in those arguments (`\graphicspath{{one/}{two/}}`) stay inside the filename argument, and pair matching uses the argument `{` / `}` rather than the command
+- [TeX] a `[` inside a braced filename (`\includegraphics{plot[final.pdf}`) stays in the argument, so the command still ends at `}` and later text is TeX again
+- [TeX] `\{` and `\}` inside a braced filename (`\input{[a\string\}b]tail.tex}`) stay in the argument, so the command still ends at the real `}`
+- [typst] math inside a heading (`= $x$`) keeps the math exclusion, so heading prose stays spellchecked and `$...$` does not
+- [requirements] filename detection matches only names that start with `requirements`, so `business-requirements.txt` stays plain text
+- [markdown] a table header may omit the leading pipe, so `Name | Value` followed by `--- | ---` starts a table on the delimiter; the header line stays a paragraph until that delimiter confirms the table
+- [markdown] a no-leading-pipe header still counts a pipe inside ordinary parentheses, so `(Name | Value)` followed by `--- | ---` gets the header style; only a link destination skips its parentheses
+- [markdown] `_` and `__` open emphasis after punctuation, so `(_em_)` and `(__strong__)` are marked, including in table cells; `some_identifier` stays plain
+- [markdown] a closing fence may be longer than its opener, so `~~~~` ends a `~~~python` block and the following text is markdown again
+- [markdown] a generic or indented fallback fence ends even if a Templater `<%` block inside it is still open
 - [markdown] a backtick fence info string may not contain a backtick, so a code span on a list continuation is not a fence and the rest of the file stays markdown
 - [markdown] an inline HTML open tag must be complete on one line; `1<<ch` stays plain text instead of coloring the rest of the file as XML
 - [markdown] a valueless HTML attribute ends at the tag; `<what to change>` and `<input disabled>` do not color the rest of the file as an error
@@ -30,10 +42,21 @@
 - [markdown] a block quote parses inline emphasis, strong text, code, links and pipes
 - [markdown] a raw `|` in a table cell splits a link, including inside the destination; an escaped `\|` stays in the link
 - [markdown] `#Title` without a space is not an ATX heading, and a closing `#` needs a space before it
+- [markdown] a tab after ATX `#` or before a closing `#` is a heading separator, same as a space
 - [markdown] `{#anchor}` in a heading is an anchor; the spaces around it are not heading marks
 - [markdown] a block quote inside a list item parses inline emphasis, strong text, code and links
 - [markdown] a delimiter row inside a block quote starts a table, so a cell span ends at `|`
 - [markdown] emphasis, strong text, links and code opened in a table cell no longer color the following rows
+- [markdown] an unfinished `***` / `___` span, HTML comment, or Templater block in a table cell ends at the next `|` or at the end of the row; an escaped `\|` stays in the cell
+- [markdown] an unfinished `***` / `___` span ends at a blank line or the next block, so a following heading keeps its heading style
+- [markdown] a `**` / `__` closer still needs a non-whitespace character before it, so `**bold ** still bold**` stays strong through the final pair
+- [markdown] a `**` / `__` opener checks the character after the complete `***` / `___` run, so `*** ordinary text` and `___ ordinary text` stay plain
+- [markdown] a table delimiter keeps each hyphen run as one cell, so a long `--------x` line is rejected quickly and `---|---`, `--- | ---`, and `| --- |` still start a table
+- [markdown] a heading, list, quote, or fence after a table is not taken as a body row just because the line contains a pipe; `a | b` still continues the table
+- [markdown] a nested `[` in a table cell ends at the next `|` or at the end of the row, so link text does not color the following rows
+- [markdown] a nested quote (`> >`) ends a quote table, even when the line contains a pipe
+- [markdown] an unfinished `<%` inside a table code span ends at the closing backtick or at the end of the row
+- [markdown] an unfinished JS string, comment, or regex inside a cell `<%` ends at the next `|` or at the end of the row; an escaped `\|` stays in the cell
 - [hrd] returned hrd `Black from Alex Yaroslavsky`
 
 ## [1.3.0] - 2026-09-05

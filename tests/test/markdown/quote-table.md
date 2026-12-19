@@ -2,6 +2,7 @@
 > |---|---|
 > | *open | plain |
 > | c | d |
+> > nested | quote
 > after
 
 > | q *open | r |

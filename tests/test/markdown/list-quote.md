@@ -9,3 +9,5 @@
     > |---|---|
     > | *open | plain |
     > | c | d |
+    > > nested | item
+    > after | still quote
