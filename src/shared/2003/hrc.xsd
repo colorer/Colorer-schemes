@@ -286,6 +286,17 @@
         <xs:documentation> HRC Language type name. </xs:documentation>
       </xs:annotation>
     </xs:attribute>
+    <xs:attribute name="spellcheck-text">
+      <xs:annotation>
+        <xs:documentation> When set to "yes", unmarked text of this type is treated as prose
+          for spell checking. Absent means the flag is off. </xs:documentation>
+      </xs:annotation>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="yes" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
   </xs:complexType>
 
   <xs:complexType name="scheme">
@@ -375,6 +386,18 @@
         <xs:documentation> Optional description, used to represent region's purpose and to show it
           to user in convenient and friendly way. </xs:documentation>
       </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="spellcheck">
+      <xs:annotation>
+        <xs:documentation> Spell-check hint for this region. "yes" marks the span as prose,
+          "no" excludes it. When absent, the hint is inherited from the parent region. </xs:documentation>
+      </xs:annotation>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="yes" />
+          <xs:enumeration value="no" />
+        </xs:restriction>
+      </xs:simpleType>
     </xs:attribute>
   </xs:complexType>
 

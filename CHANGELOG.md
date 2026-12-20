@@ -11,6 +11,7 @@
 - [hrd] popular RGB editor palettes: Monokai, Solarized Dark/Light, Dracula, One Dark/Light, Nord, Gruvbox Dark/Light, GitHub Dark/Light, Tokyo Night, VS Code Dark+, Catppuccin Mocha/Latte, Night Owl, Palenight, Ayu Dark/Mirage/Light, Tomorrow Night
 - [hrd] RGB and console Dos Navigator (gray editor, cyan selection)
 - [markdown] regions for color styles: heading levels (Head1Text..Head6Text, Head1Mark..Head6Mark), StrongMark/EmMark, TaskOpen/TaskDone, TableHead/TablePipe/TableRule; children of the regions used before, so existing styles look the same
+- [hrc] `spellcheck-text` on `<type>` and `spellcheck` (`yes`/`no`) on `<region>`; both are in `hrc.xsd`
 
 ### Changed
 - [markdown] `**` / `__` and `*` / `_` around strong and emphasized text (`StrongMark`, `EmMark`) are `BlindMark` (`def:Tag`), like `#` and the fence marks, so every bundled style shows them dimmer than the marked text

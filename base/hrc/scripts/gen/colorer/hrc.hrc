@@ -847,12 +847,32 @@
          <block end="/[&#34;']?#1/" region02="Attribute.name"
                 start="/(\s?#1|^)(name)\M([\s\=]|$)/x"
                 scheme="xmlschema:NCName-AttributeContent"/>
+         <block end="/[&#34;']?#1/" region02="Attribute.name"
+                start="/(\s?#1|^)(spellcheck-text)\M([\s\=]|$)/x"
+                scheme="_hrc_int_d12e194-AttributeContent"/>
       </scheme>
       <scheme name="type-elementContent">
          <inherit scheme="_hrc_int_elementContent">
             <virtual scheme="xml:element" subst-scheme="type-content"/>
             <virtual scheme="xml:content.cdata" subst-scheme="xml:badChar"/>
             <virtual scheme="xml:Attribute.any" subst-scheme="type-Attributes"/>
+         </inherit>
+      </scheme>
+      <!--
+        parent: spellcheck-text
+-->
+<scheme name="_hrc_int_d12e194-content">
+         <regexp region="Enumeration" match="/yes/"/>
+      </scheme>
+      <scheme name="_hrc_int_d12e194-content-error">
+         <inherit scheme="_hrc_int_d12e194-content"/>
+         <inherit scheme="xml:badChar"/>
+      </scheme>
+      <scheme name="_hrc_int_d12e194-Attributes"/>
+      <scheme name="_hrc_int_d12e194-AttributeContent">
+         <inherit scheme="AttributeContent">
+            <virtual scheme="xml:AttValue.content.stream"
+                     subst-scheme="_hrc_int_d12e194-content-error"/>
          </inherit>
       </scheme>
       <scheme name="scheme-content">
@@ -966,12 +986,33 @@
          <block end="/[&#34;']?#1/" region02="Attribute.name"
                 start="/(\s?#1|^)(description)\M([\s\=]|$)/x"
                 scheme="xmlschema:string-AttributeContent"/>
+         <block end="/[&#34;']?#1/" region02="Attribute.name"
+                start="/(\s?#1|^)(spellcheck)\M([\s\=]|$)/x"
+                scheme="_hrc_int_d12e258-AttributeContent"/>
       </scheme>
       <scheme name="region-elementContent">
          <inherit scheme="_hrc_int_elementContent">
             <virtual scheme="xml:element" subst-scheme="region-content"/>
             <virtual scheme="xml:content.cdata" subst-scheme="xml:badChar"/>
             <virtual scheme="xml:Attribute.any" subst-scheme="region-Attributes"/>
+         </inherit>
+      </scheme>
+      <!--
+        parent: spellcheck
+-->
+<scheme name="_hrc_int_d12e258-content">
+         <regexp region="Enumeration" match="/yes/"/>
+         <regexp region="Enumeration" match="/no/"/>
+      </scheme>
+      <scheme name="_hrc_int_d12e258-content-error">
+         <inherit scheme="_hrc_int_d12e258-content"/>
+         <inherit scheme="xml:badChar"/>
+      </scheme>
+      <scheme name="_hrc_int_d12e258-Attributes"/>
+      <scheme name="_hrc_int_d12e258-AttributeContent">
+         <inherit scheme="AttributeContent">
+            <virtual scheme="xml:AttValue.content.stream"
+                     subst-scheme="_hrc_int_d12e258-content-error"/>
          </inherit>
       </scheme>
       <scheme name="regexp-content">
@@ -1064,7 +1105,7 @@
                 scheme="priority-AttributeContent"/>
          <block end="/[&#34;']?#1/" region02="Attribute.name"
                 start="/(\s?#1|^)(inner-region)\M([\s\=]|$)/x"
-                scheme="_hrc_int_d12e279-AttributeContent"/>
+                scheme="_hrc_int_d12e294-AttributeContent"/>
          <inherit scheme="regionXX-attributeGroup"/>
       </scheme>
       <scheme name="block-elementContent">
@@ -1077,19 +1118,19 @@
       <!--
         parent: inner-region
 -->
-<scheme name="_hrc_int_d12e279-content">
+<scheme name="_hrc_int_d12e294-content">
          <regexp region="Enumeration" match="/yes/"/>
          <regexp region="Enumeration" match="/no/"/>
       </scheme>
-      <scheme name="_hrc_int_d12e279-content-error">
-         <inherit scheme="_hrc_int_d12e279-content"/>
+      <scheme name="_hrc_int_d12e294-content-error">
+         <inherit scheme="_hrc_int_d12e294-content"/>
          <inherit scheme="xml:badChar"/>
       </scheme>
-      <scheme name="_hrc_int_d12e279-Attributes"/>
-      <scheme name="_hrc_int_d12e279-AttributeContent">
+      <scheme name="_hrc_int_d12e294-Attributes"/>
+      <scheme name="_hrc_int_d12e294-AttributeContent">
          <inherit scheme="AttributeContent">
             <virtual scheme="xml:AttValue.content.stream"
-                     subst-scheme="_hrc_int_d12e279-content-error"/>
+                     subst-scheme="_hrc_int_d12e294-content-error"/>
          </inherit>
       </scheme>
       <scheme name="blockInner-content">
@@ -1190,7 +1231,7 @@
       <scheme name="keywords-Attributes">
          <block end="/[&#34;']?#1/" region02="Attribute.name"
                 start="/(\s?#1|^)(ignorecase)\M([\s\=]|$)/x"
-                scheme="_hrc_int_d12e364-AttributeContent"/>
+                scheme="_hrc_int_d12e379-AttributeContent"/>
          <block end="/[&#34;']?#1/" region02="Attribute.name"
                 start="/(\s?#1|^)(region)\M([\s\=]|$)/x"
                 scheme="QName-AttributeContent"/>
@@ -1211,19 +1252,19 @@
       <!--
         parent: ignorecase
 -->
-<scheme name="_hrc_int_d12e364-content">
+<scheme name="_hrc_int_d12e379-content">
          <regexp region="Enumeration" match="/yes/"/>
          <regexp region="Enumeration" match="/no/"/>
       </scheme>
-      <scheme name="_hrc_int_d12e364-content-error">
-         <inherit scheme="_hrc_int_d12e364-content"/>
+      <scheme name="_hrc_int_d12e379-content-error">
+         <inherit scheme="_hrc_int_d12e379-content"/>
          <inherit scheme="xml:badChar"/>
       </scheme>
-      <scheme name="_hrc_int_d12e364-Attributes"/>
-      <scheme name="_hrc_int_d12e364-AttributeContent">
+      <scheme name="_hrc_int_d12e379-Attributes"/>
+      <scheme name="_hrc_int_d12e379-AttributeContent">
          <inherit scheme="AttributeContent">
             <virtual scheme="xml:AttValue.content.stream"
-                     subst-scheme="_hrc_int_d12e364-content-error"/>
+                     subst-scheme="_hrc_int_d12e379-content-error"/>
          </inherit>
       </scheme>
       <scheme name="symb-content"/>
