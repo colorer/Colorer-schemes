@@ -107,7 +107,7 @@
          <inherit scheme="Date"/>
          <inherit scheme="Time"/>
 <!-- Numbers -->
-         <regexp match="/\b(\d{0,10}[\,\.]?\d{0,10}([eE][\-\+]?\d+)?)\b/" region0="Number"/>
+         <regexp match="/\b(\d{0,10}[\,\.\:]?\d{0,10}([eE][\-\+]?\d+)?)\b/" region0="Number"/>
          <regexp match="/``.*?''/" region0="String"/>
          <regexp match="/(?{def:StringEdge}&#34;) (?{String}.*?) (?{def:StringEdge}&#34;)/ix"/>
          <regexp match="/(?{def:StringEdge}') (?{String}.*?) (?{def:StringEdge}')/ix"/>
